@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta · PuntoRoll Sushi</title>
+<meta name="description" content="Carta de PuntoRoll Sushi: entradas, comida rápida, combos, poke bowls y platos calientes.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="assets/logo.png">
+<!-- Tipografías de la guía web de la marca (licencia libre OFL). Antes de publicar, conviene alojarlas junto a la página. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Paleta: Guía de Marca y Especificaciones Web de PuntoRoll Sushi */
+  :root {
+    --negro: #0B0B0B; --wasabi: #8DB626; --lima: #A4CD39; --arroz: #F6F5EE;
+    --oliva: #2B3618; --salmon: #E57A25;
+    --fondo-logo: #000000; /* el archivo original del logo trae fondo negro puro: portada, barra y pie lo igualan para que no se vea el recuadro */
+    --tinta-suave: #4A4A44; --filete: #DEDBCD; --tarjeta: #FFFFFF;
+    --serif: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
+    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --ancho: 720px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--arroz); color: var(--negro); font: 400 16px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+  img { display: block; max-width: 100%; height: auto; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  .envoltura { max-width: var(--ancho); margin: 0 auto; padding: 0 20px; }
+
+  /* Portada */
+  .portada { background: var(--fondo-logo); color: var(--arroz); text-align: center; padding: 48px 20px 36px; }
+  .portada img { width: min(300px, 78vw); margin: 0 auto; }
+  .kicker { font: 600 12px/1 var(--sans); letter-spacing: .25em; text-transform: uppercase; }
+  .portada .kicker { margin-top: 28px; color: var(--wasabi); }
+  .portada p { margin: 12px auto 0; max-width: 30ch; color: #CFCDC4; font-size: 15px; }
+
+  /* Navegación por secciones */
+  .nav { position: sticky; top: 0; z-index: 20; background: var(--fondo-logo); border-bottom: 1px solid var(--oliva); }
+  .nav ul { list-style: none; margin: 0 auto; padding: 10px 20px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; max-width: var(--ancho); }
+  .nav ul::-webkit-scrollbar { display: none; }
+  .nav a { display: block; white-space: nowrap; text-decoration: none; color: var(--arroz); font: 600 14px/1 var(--sans);
+           padding: 11px 14px; border-radius: 999px; border: 1px solid #3a3a36; }
+  .nav a[aria-current="true"] { background: var(--wasabi); border-color: var(--wasabi); color: var(--negro); }
+
+  /* Secciones */
+  section.seccion { padding: 44px 0 8px; }
+  .seccion h2 { font: 700 40px/1 var(--serif); margin: 0; letter-spacing: -.01em; }
+  .seccion .bajada { margin: 8px 0 0; color: var(--tinta-suave); }
+  .lista { list-style: none; margin: 20px 0 0; padding: 0; }
+  .plato { padding: 18px 0; border-top: 1px solid var(--filete); }
+  .plato:last-child { border-bottom: 1px solid var(--filete); }
+  .fila { display: flex; align-items: baseline; gap: 16px; }
+  .fila h3 { flex: 1; margin: 0; font: 600 17px/1.3 var(--sans); }
+  .cant { font-weight: 400; color: var(--tinta-suave); white-space: nowrap; }
+  .precio { font: 700 17px/1.3 var(--sans); white-space: nowrap; }
+  .plato p { margin: 6px 0 0; color: var(--tinta-suave); font-size: 15px; max-width: 52ch; }
+  .etiquetas { display: flex; gap: 6px; margin-top: 10px; }
+  .etq { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+         padding: 6px 9px; border-radius: 999px; border: 1px solid var(--negro); }
+  .etq.veg::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--wasabi); }
+  .etq.comp { background: var(--negro); color: var(--arroz); }
+
+  /* Combos */
+  .combos { display: grid; gap: 16px; margin-top: 20px; }
+  .combo { background: var(--tarjeta); border: 1px solid var(--filete); border-radius: 16px; padding: 22px 20px 18px; }
+  .combo-cab { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+  .combo h3 { margin: 0; font: 700 30px/1 var(--serif); }
+  .combo .bajada { margin: 6px 0 0; font-size: 15px; color: var(--tinta-suave); }
+  .tamanos { display: flex; gap: 6px; margin-top: 18px; padding: 4px; background: var(--arroz); border-radius: 999px; width: max-content; max-width: 100%; }
+  .tamanos button { border: 0; background: transparent; padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .tamanos button[aria-pressed="true"] { background: var(--negro); color: var(--arroz); }
+  .tamanos button:focus-visible, .nav a:focus-visible, .ver:focus-visible, .cta:focus-visible { outline: 3px solid var(--wasabi); outline-offset: 2px; }
+  .monto { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--filete); }
+  .monto .grande { font: 700 32px/1 var(--sans); letter-spacing: -.01em; }
+  .monto .pieza { font-size: 13px; color: var(--tinta-suave); text-align: right; }
+  .trae { list-style: none; margin: 12px 0 0; padding: 0; columns: 2; column-gap: 20px; }
+  .trae li { break-inside: avoid; padding: 5px 0; font-size: 15px; }
+  .trae b { display: inline-block; min-width: 2.2ch; font-weight: 700; }
+  .trae .d { display: none; color: var(--tinta-suave); font-size: 13.5px; margin: 2px 0 4px 2.6ch; line-height: 1.4; }
+  .combo.detalle .trae { columns: 1; }
+  .combo.detalle .trae .d { display: block; }
+  .ver { margin-top: 10px; border: 0; background: none; padding: 8px 0; font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+  /* Cierre */
+  footer { background: var(--fondo-logo); color: var(--arroz); margin-top: 56px; padding: 44px 20px 120px; text-align: center; }
+  footer .rollcito { width: 150px; margin: 0 auto; }
+  footer h2 { font: 700 34px/1 var(--serif); margin: 16px 0 6px; }
+  footer p { margin: 0 auto; color: #CFCDC4; max-width: 34ch; }
+  footer .ig { display: inline-block; margin-top: 18px; color: var(--wasabi); font-weight: 600; text-decoration: none; }
+  footer .logo-pie { width: 150px; margin: 36px auto 0; opacity: .9; }
+
+  /* Pedido: agregar desde la carta */
+  .ctrl { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; min-height: 44px; }
+  .btn-agregar { border: 1.5px solid var(--negro); background: transparent; border-radius: 999px; padding: 0 18px; height: 44px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .btn-agregar:hover { background: var(--negro); color: var(--arroz); }
+  .paso { display: inline-flex; align-items: center; border-radius: 999px; height: 44px; background: var(--negro); color: var(--arroz); }
+  .paso button { width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font-size: 20px; font-weight: 600; cursor: pointer; }
+  .paso output { min-width: 2.4ch; text-align: center; font-weight: 700; }
+  .en-pedido { font-size: 13px; color: var(--tinta-suave); }
+  select.opcion { height: 44px; border: 1.5px solid var(--filete); border-radius: 999px; padding: 0 14px; background: var(--tarjeta); color: var(--negro); font: 500 14px var(--sans); }
+  .btn-combo { display: block; width: 100%; margin-top: 16px; border: 0; background: var(--wasabi); color: var(--negro); font: 700 16px/1.2 var(--sans); padding: 16px; border-radius: 999px; cursor: pointer; }
+  .btn-combo:hover { background: var(--lima); }
+  .combo .en-pedido { display: block; text-align: center; margin-top: 8px; min-height: 1.4em; }
+
+  /* Barra del pedido */
+  .barra-pedido { position: fixed; inset: auto 0 0 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: none; }
+  .barra-pedido.activa { display: block; }
+  .barra-pedido button { display: flex; align-items: center; gap: 12px; width: 100%; max-width: var(--ancho); margin: 0 auto; border: 2px solid var(--wasabi); background: var(--negro); color: var(--arroz);
+         padding: 14px 20px; border-radius: 999px; font: 700 16px/1 var(--sans); cursor: pointer; }
+  .barra-pedido .n { display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: 999px; background: var(--wasabi); color: var(--negro); font-size: 14px; }
+  .barra-pedido .t { margin-left: auto; }
+
+  /* Hoja del pedido */
+  dialog.hoja { width: 100%; max-width: var(--ancho); max-height: 92dvh; margin: auto auto 0; border: 0; border-radius: 20px 20px 0 0; padding: 0; background: var(--arroz); color: var(--negro); }
+  dialog.hoja::backdrop { background: rgba(0,0,0,.6); }
+  .hoja-cab { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: var(--arroz); border-bottom: 1px solid var(--filete); }
+  .hoja-cab h2 { margin: 0; font: 700 30px/1 var(--serif); }
+  .cerrar { border: 0; background: var(--negro); color: var(--arroz); width: 40px; height: 40px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; }
+  .hoja-cuerpo { padding: 4px 20px 24px; }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .item { padding: 16px 0; border-bottom: 1px solid var(--filete); }
+  .item .fila h3 { font-size: 16px; }
+  .item .det { color: var(--tinta-suave); font-weight: 400; }
+  .item .ctrl { margin-top: 10px; }
+  .btn-texto { border: 0; background: none; padding: 8px 0; font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--negro); }
+  .campo { display: block; margin-top: 16px; }
+  .campo span { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .campo input, .campo textarea { width: 100%; border: 1.5px solid var(--filete); border-radius: 12px; padding: 12px 14px; background: var(--tarjeta); color: var(--negro); font: 400 16px/1.4 var(--sans); }
+  .campo textarea { min-height: 72px; resize: vertical; }
+  .campo input:focus, .campo textarea:focus, select.opcion:focus { outline: 2px solid var(--wasabi); border-color: var(--wasabi); }
+  .item .campo { margin-top: 8px; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; font: 700 22px/1 var(--sans); }
+  .btn-wa { display: block; width: 100%; margin-top: 18px; border: 0; text-align: center; text-decoration: none; background: var(--wasabi); color: var(--negro); font: 700 17px/1.2 var(--sans); padding: 18px; border-radius: 999px; cursor: pointer; }
+  .btn-wa:hover { background: var(--lima); }
+  .ayuda { margin: 10px 0 0; font-size: 13px; color: var(--tinta-suave); text-align: center; }
+  .error { color: #9B2C00; font-size: 14px; font-weight: 600; margin-top: 6px; }
+  .vacio { text-align: center; padding: 32px 0 8px; color: var(--tinta-suave); }
+  .vacio img { width: 120px; margin: 0 auto 12px; }
+  .aviso { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 40; background: var(--negro); color: var(--arroz); padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .aviso.ver { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .aviso { transition: none; } }
+  .btn-agregar:focus-visible, .paso button:focus-visible, .btn-combo:focus-visible, .barra-pedido button:focus-visible, .cerrar:focus-visible, .btn-wa:focus-visible, .btn-texto:focus-visible { outline: 3px solid var(--wasabi); outline-offset: 2px; }
+
+  /* Notas internas: solo con ?revision */
+  .nota-rev { display: none; }
+  body.revision .nota-rev { display: block; margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--salmon); background: #FCEBDD; color: #5A2A05; font-size: 13px; line-height: 1.4; }
+  body.revision .nota-rev::before { content: 'Revisar · '; font-weight: 700; }
+  .aviso-rev { display: none; }
+  body.revision .aviso-rev { display: block; background: var(--salmon); color: var(--negro); text-align: center; font: 600 13px/1.4 var(--sans); padding: 8px 16px; }
+
+  @media (min-width: 760px) {
+    .portada { padding: 72px 20px 52px; }
+    .seccion h2 { font-size: 52px; }
+    .combos { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+<script src="carta.js"></script>
+</head>
+<body>
+<div class="aviso-rev">Modo revisión · borrador con datos por confirmar con la dueña</div>
+<header class="portada">
+  <img src="assets/logo.png" alt="PuntoRoll Sushi" width="900" height="311">
+  <div class="kicker">Carta</div>
+  <p>Rolls, combos, poke bowls y platos calientes.</p>
+</header>
+<nav class="nav" aria-label="Secciones de la carta"><ul id="nav"></ul></nav>
+<main class="envoltura" id="carta"></main>
+<footer>
+  <img class="rollcito" src="assets/rollcito.png" alt="Rollcito, el personaje de PuntoRoll" width="500" height="526" loading="lazy">
+  <h2>¿Ya elegiste?</h2>
+  <p>Armá la mesa a tu gusto y compartila.</p>
+  <a class="ig" id="ig" href="#"></a>
+  <img class="logo-pie" src="assets/logo.png" alt="" width="900" height="311" loading="lazy">
+</footer>
+<div class="barra-pedido" id="barra"><button type="button" id="abrir"><span class="n" id="barra-n">0</span><span>Ver pedido</span><span class="t" id="barra-t"></span></button></div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<dialog class="hoja" id="hoja" aria-labelledby="hoja-t">
+  <div class="hoja-cab"><h2 id="hoja-t">Tu pedido</h2><button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">×</button></div>
+  <div class="hoja-cuerpo" id="hoja-cuerpo"></div>
+</dialog>
+
+<script>
+(() => {
+  const C = window.CARTA;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const precio = n => `${C.moneda} ${Math.round(n).toLocaleString('es-AR')}`;
+  const nota = t => t ? `<div class="nota-rev">${esc(t)}</div>` : '';
+  if (new URLSearchParams(location.search).has('revision')) document.body.classList.add('revision');
+
+  /* ───── Pedido ───── */
+  const CLAVE = 'puntoroll-pedido-v1';
+  let pedido = { items: [], nombre: '', nota: '' };
+  try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g && Array.isArray(g.items)) pedido = { ...pedido, ...g }; } catch (e) {}
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(pedido)); } catch (e) {} };
+  const total = () => pedido.items.reduce((a, i) => a + i.precio * i.cant, 0);
+  const unidades = () => pedido.items.reduce((a, i) => a + i.cant, 0);
+  const buscar = k => pedido.items.find(i => i.k === k);
+  let avisoT;
+  const avisar = t => { const a = $('#aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('ver'), 1600); };
+
+  function agregar(item) {
+    const ex = buscar(item.k);
+    if (ex) ex.cant++; else pedido.items.push({ ...item, cant: 1, nota: '' });
+    cambio(); avisar(`Agregado: ${item.nombre}${item.detalle ? ' · ' + item.detalle : ''}`);
+  }
+  function sumar(k, d) {
+    const it = buscar(k); if (!it) return;
+    it.cant += d; if (it.cant <= 0) pedido.items = pedido.items.filter(i => i !== it);
+    cambio();
+  }
+  function cambio() { guardar(); pintarBarra(); pintarControles(); if ($('#hoja').open) pintarHoja(); }
+
+  const paso = (k, n, nombre) => `<span class="paso"><button type="button" data-menos="${esc(k)}" aria-label="Quitar uno de ${esc(nombre)}">−</button><output aria-live="polite">${n}</output><button type="button" data-mas="${esc(k)}" aria-label="Sumar uno de ${esc(nombre)}">+</button></span>`;
+
+  function pintarControles() {
+    document.querySelectorAll('[data-ctrl]').forEach(el => {
+      const p = platos[el.dataset.ctrl]; if (!p) return;
+      if (p.opciones) {
+        const en = pedido.items.filter(i => i.k.startsWith(p.k + '|')).reduce((a, i) => a + i.cant, 0);
+        if (!el.dataset.listo) {
+          el.innerHTML = `<select class="opcion" aria-label="Variedad de ${esc(p.nombre)}">${p.opciones.map(o => `<option>${esc(o)}</option>`).join('')}</select><button type="button" class="btn-agregar" data-agregar="${p.k}">Agregar</button><span class="en-pedido"></span>`;
+          el.dataset.listo = 1;
+        }
+        $('.en-pedido', el).textContent = en ? `${en} en tu pedido` : '';
+        return;
+      }
+      const it = buscar(p.k);
+      el.innerHTML = it ? paso(p.k, it.cant, p.nombre) : `<button type="button" class="btn-agregar" data-agregar="${p.k}">Agregar</button>`;
+    });
+    document.querySelectorAll('.combo[data-clave]').forEach(el => {
+      const it = buscar(el.dataset.clave);
+      $('.en-pedido', el).textContent = it ? `${it.cant} en tu pedido` : '';
+    });
+  }
+
+  function pintarBarra() {
+    const n = unidades();
+    $('#barra').classList.toggle('activa', n > 0);
+    $('#barra-n').textContent = n;
+    $('#barra-t').textContent = precio(total());
+  }
+
+  function mensaje() {
+    const L = [C.pedidos.saludo, ''];
+    pedido.items.forEach(i => {
+      L.push(`${i.cant} x ${i.nombre}${i.detalle ? ' (' + i.detalle + ')' : ''}: ${precio(i.precio * i.cant)}`);
+      if (i.nota.trim()) L.push(`   Aclaración: ${i.nota.trim()}`);
+    });
+    L.push('', `Total: ${precio(total())}`);
+    if (pedido.nombre.trim()) L.push(`A nombre de: ${pedido.nombre.trim()}`);
+    if (pedido.nota.trim()) L.push(`Aclaraciones: ${pedido.nota.trim()}`);
+    return L.join('\n');
+  }
+  const enlaceWA = () => `https://wa.me/${C.pedidos.whatsapp}?text=${encodeURIComponent(mensaje())}`;
+
+  function pintarHoja() {
+    const cuerpo = $('#hoja-cuerpo');
+    if (!pedido.items.length) {
+      cuerpo.innerHTML = `<div class="vacio"><img src="assets/rollcito.png" alt="" width="500" height="526"><p>Todavía no agregaste nada.</p><button type="button" class="btn-texto" data-cerrar>Volver a la carta</button></div>`;
+      return;
+    }
+    cuerpo.innerHTML = `
+      <ul class="items">${pedido.items.map((i, n) => `
+        <li class="item">
+          <div class="fila"><h3>${esc(i.nombre)}${i.detalle ? ` <span class="det">· ${esc(i.detalle)}</span>` : ''}</h3><span class="precio">${precio(i.precio * i.cant)}</span></div>
+          <div class="ctrl">${paso(i.k, i.cant, i.nombre)}<button type="button" class="btn-texto" data-nota="${n}" aria-expanded="${!!(i.nota || i.abierta)}">${i.nota || i.abierta ? 'Aclaración' : 'Agregar aclaración'}</button></div>
+          ${i.nota || i.abierta ? `<label class="campo"><span class="sr">Aclaración para ${esc(i.nombre)}</span><textarea data-texto="${n}" placeholder="${esc(platos[i.k.split('|')[0]]?.pista || 'Por ejemplo: sin sésamo, sin palta.')}">${esc(i.nota)}</textarea></label>` : ''}
+        </li>`).join('')}</ul>
+      <label class="campo"><span>A nombre de</span><input id="f-nombre" autocomplete="name" value="${esc(pedido.nombre)}" placeholder="Tu nombre"></label>
+      <div class="error" id="f-error" hidden>Poné un nombre para el pedido.</div>
+      <label class="campo"><span>Aclaraciones del pedido</span><textarea id="f-nota" placeholder="Lo que nos quieras contar del pedido.">${esc(pedido.nota)}</textarea></label>
+      <div class="total"><span>Total</span><span>${precio(total())}</span></div>
+      <a class="btn-wa" id="enviar" href="${enlaceWA()}" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      <p class="ayuda">Se abre WhatsApp con el pedido escrito. Revisalo y envialo.</p>
+      <p class="ayuda"><button type="button" class="btn-texto" id="vaciar">Vaciar pedido</button></p>`;
+    document.querySelectorAll('.item .sr').forEach(s => { s.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)'; });
+  }
+
+  // eventos de toda la página
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button, a'); if (!t) return;
+    if (t.dataset.agregar) {
+      const p = platos[t.dataset.agregar];
+      if (p.opciones) { const o = $('select.opcion', t.parentElement).value; agregar({ k: `${p.k}|${o}`, nombre: `${p.nombre}${p.cantidad ? ' ' + p.cantidad : ''}`, detalle: o, precio: p.precio }); }
+      else agregar({ k: p.k, nombre: `${p.nombre}${p.cantidad ? ' ' + p.cantidad : ''}`, detalle: '', precio: p.precio });
+    } else if (t.dataset.mas) sumar(t.dataset.mas, 1);
+    else if (t.dataset.menos) sumar(t.dataset.menos, -1);
+    else if (t.dataset.nota !== undefined) {
+      const i = pedido.items[+t.dataset.nota]; i.abierta = true; pintarHoja();
+      const ta = document.querySelector(`[data-texto="${t.dataset.nota}"]`); ta && ta.focus();
+    } else if (t.id === 'abrir') abrir();
+    else if (t.id === 'cerrar' || t.dataset.cerrar !== undefined) cerrar();
+    else if (t.id === 'vaciar') { if (confirm('¿Vaciar el pedido?')) { pedido.items = []; cambio(); } }
+    else if (t.id === 'enviar') {
+      if (!pedido.nombre.trim()) { e.preventDefault(); $('#f-error').hidden = false; $('#f-nombre').focus(); return; }
+      t.href = enlaceWA();
+    }
+  });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset && t.dataset.texto !== undefined) pedido.items[+t.dataset.texto].nota = t.value;
+    else if (t.id === 'f-nombre') { pedido.nombre = t.value; if (t.value.trim()) $('#f-error').hidden = true; }
+    else if (t.id === 'f-nota') pedido.nota = t.value;
+    else return;
+    guardar(); const a = $('#enviar'); if (a) a.href = enlaceWA();
+  });
+  function abrir() { pintarHoja(); document.documentElement.style.overflow = 'hidden'; $('#hoja').showModal(); }
+  function cerrar() { $('#hoja').close(); }
+  $('#hoja').addEventListener('close', () => { document.documentElement.style.overflow = ''; pedido.items.forEach(i => delete i.abierta); });
+  $('#hoja').addEventListener('click', e => { if (e.target === $('#hoja')) cerrar(); });
+
+  const plato = p => `
+    <li class="plato">
+      <div class="fila"><h3>${esc(p.nombre)}${p.cantidad ? ` <span class="cant">${esc(p.cantidad)}</span>` : ''}</h3><span class="precio">${precio(p.precio)}</span></div>
+      ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
+      ${p.veggie || p.etiqueta ? `<div class="etiquetas">${p.veggie ? '<span class="etq veg">Veggie</span>' : ''}${p.etiqueta ? `<span class="etq comp">${esc(p.etiqueta)}</span>` : ''}</div>` : ''}
+      <div class="ctrl" data-ctrl="${p.k}"></div>
+      ${nota(p.revisar)}
+    </li>`;
+
+  const combo = (c, i) => `
+    <article class="combo" data-combo="${i}">
+      <div class="combo-cab"><div><h3>${esc(c.familia)}</h3><p class="bajada">${esc(c.bajada)}</p></div>${c.veggie ? '<span class="etq veg">Veggie</span>' : ''}</div>
+      <div class="tamanos" role="group" aria-label="Tamaño del combo ${esc(c.familia)}">
+        ${c.tamanos.map((t, k) => `<button type="button" data-k="${k}" aria-pressed="${k === 0}">${t.piezas} piezas</button>`).join('')}
+      </div>
+      <div class="cuerpo" aria-live="polite"></div>
+      <button type="button" class="ver" aria-expanded="false">Ver qué trae cada roll</button>
+      <button type="button" class="btn-combo"></button>
+      <span class="en-pedido"></span>
+    </article>`;
+
+  const cuerpoCombo = t => {
+    const notas = [t.revisar, ...t.trae.map(([, id]) => C.rolls[id].revisar)].filter(Boolean);
+    return `
+    <div class="monto"><span class="grande">${precio(t.precio)}</span><span class="pieza">${t.piezas} piezas<br>${precio(t.precio / t.piezas)} cada una</span></div>
+    <ul class="trae">${t.trae.map(([n, id]) => { const r = C.rolls[id]; return `<li><b>${n}</b> ${esc(r.nombre)}${r.desc ? `<div class="d">${esc(r.desc)}</div>` : ''}</li>`; }).join('')}</ul>
+    ${[...new Set(notas)].map(nota).join('')}`;
+  };
+
+  // cada plato recibe una clave para el pedido
+  C.secciones.forEach(s => (s.platos || []).forEach((p, i) => { p.k = `${s.id}-${i}`; }));
+  const platos = Object.fromEntries(C.secciones.flatMap(s => (s.platos || []).map(p => [p.k, p])));
+
+  $('#carta').innerHTML = C.secciones.map(s => `
+    <section class="seccion" id="${s.id}" aria-labelledby="t-${s.id}">
+      <h2 id="t-${s.id}">${esc(s.titulo)}</h2>
+      <p class="bajada">${esc(s.bajada)}</p>
+      ${s.platos ? `<ul class="lista">${s.platos.map(plato).join('')}</ul>` : ''}
+      ${s.combos ? `<div class="combos">${s.combos.map(combo).join('')}</div>` : ''}
+    </section>`).join('');
+
+  // combos: tamaño y detalle
+  const combos = C.secciones.flatMap(s => s.combos || []);
+  document.querySelectorAll('.combo').forEach(el => {
+    const c = combos[+el.dataset.combo];
+    const pinta = k => {
+      const t = c.tamanos[k];
+      $('.cuerpo', el).innerHTML = cuerpoCombo(t);
+      el.querySelectorAll('.tamanos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k == k));
+      el.dataset.clave = `combo-${c.familia}-${t.piezas}`;
+      el.dataset.k = k;
+      $('.btn-combo', el).textContent = `Agregar ${c.familia} de ${t.piezas} · ${precio(t.precio)}`;
+      pintarControles();
+    };
+    $('.btn-combo', el).addEventListener('click', () => {
+      const t = c.tamanos[+el.dataset.k];
+      agregar({ k: el.dataset.clave, nombre: `Combo ${c.familia}`, detalle: `${t.piezas} piezas`, precio: t.precio });
+    });
+    el.querySelectorAll('.tamanos button').forEach(b => b.addEventListener('click', () => pinta(+b.dataset.k)));
+    $('.ver', el).addEventListener('click', e => {
+      const abierto = el.classList.toggle('detalle');
+      e.currentTarget.setAttribute('aria-expanded', abierto);
+      e.currentTarget.textContent = abierto ? 'Ocultar detalle' : 'Ver qué trae cada roll';
+    });
+    pinta(0);
+  });
+
+  // navegación con la sección activa
+  $('#nav').innerHTML = C.secciones.map(s => `<li><a href="#${s.id}">${esc(s.titulo)}</a></li>`).join('');
+  const enlaces = [...document.querySelectorAll('#nav a')];
+  const marcar = id => enlaces.forEach(a => {
+    const on = a.hash === '#' + id; a.setAttribute('aria-current', on);
+    // mueve solo la barra de secciones, en horizontal; nunca la página
+    if (on) { const ul = a.closest('ul'), ra = a.getBoundingClientRect(), ru = ul.getBoundingClientRect(); ul.scrollLeft += (ra.left + ra.width / 2) - (ru.left + ru.width / 2); }
+  });
+  const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && marcar(e.target.id)), { rootMargin: '-80px 0px -65% 0px' });
+  document.querySelectorAll('section.seccion').forEach(s => obs.observe(s));
+  marcar(C.secciones[0].id);
+
+  pintarBarra(); pintarControles();
+
+  // pie
+  const ig = $('#ig'); ig.href = C.instagram.url; ig.textContent = C.instagram.usuario;
+})();
+</script>
+</body>
+</html>
