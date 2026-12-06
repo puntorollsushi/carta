@@ -64,6 +64,17 @@
   .etq.veg::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--wasabi); }
   .etq.comp { background: var(--negro); color: var(--arroz); }
 
+  /* Fotos (de banco, ilustrativas) */
+  .plato.con-foto { display: grid; grid-template-columns: minmax(0,1fr) 92px; column-gap: 16px; align-items: start; }
+  .miniatura { width: 92px; height: 92px; object-fit: cover; border-radius: 12px; background: var(--filete); grid-column: 2; grid-row: 1; }
+  .plato.con-foto > .texto { grid-column: 1; grid-row: 1; min-width: 0; }
+  .plato.con-foto .fila { flex-wrap: wrap; column-gap: 12px; row-gap: 2px; }
+  .combo-foto { position: relative; margin: -22px -20px 18px; }
+  .combo-foto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 15px 15px 0 0; background: var(--filete); }
+  .nota-fotos { font: 500 11px/1 var(--sans); letter-spacing: .04em; }
+  .combo-foto span { position: absolute; right: 8px; bottom: 6px; font: 400 7px/1 var(--sans); letter-spacing: .03em; color: rgba(255,255,255,.62); text-shadow: 0 0 3px rgba(0,0,0,.45); pointer-events: none; }
+  .portada .nota-fotos { margin-top: 10px; color: #8f8d86; }
+
   /* Combos */
   .combos { display: grid; gap: 16px; margin-top: 20px; }
   .combo { background: var(--tarjeta); border: 1px solid var(--filete); border-radius: 16px; padding: 22px 20px 18px; }
@@ -166,6 +177,7 @@
   <img src="assets/logo.png" alt="PuntoRoll Sushi" width="900" height="311">
   <div class="kicker">Carta</div>
   <p>Rolls, combos, poke bowls y platos calientes.</p>
+  <p class="nota-fotos">Las fotos son ilustrativas.</p>
 </header>
 <nav class="nav" aria-label="Secciones de la carta"><ul id="nav"></ul></nav>
 <main class="envoltura" id="carta"></main>
@@ -314,17 +326,22 @@
   $('#hoja').addEventListener('close', () => { document.documentElement.style.overflow = ''; pedido.items.forEach(i => delete i.abierta); });
   $('#hoja').addEventListener('click', e => { if (e.target === $('#hoja')) cerrar(); });
 
+  const foto = (f, alt, cls, extra = '') => `<img class="${cls}" src="assets/fotos/${esc(f)}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
   const plato = p => `
-    <li class="plato">
+    <li class="plato${p.foto ? ' con-foto' : ''}">
+      ${p.foto ? foto(p.foto, `${p.nombre} (foto ilustrativa)`, 'miniatura', ' width="92" height="92"') : ''}
+      <div class="texto">
       <div class="fila"><h3>${esc(p.nombre)}${p.cantidad ? ` <span class="cant">${esc(p.cantidad)}</span>` : ''}</h3><span class="precio">${precio(p.precio)}</span></div>
       ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
       ${p.veggie || p.etiqueta ? `<div class="etiquetas">${p.veggie ? '<span class="etq veg">Veggie</span>' : ''}${p.etiqueta ? `<span class="etq comp">${esc(p.etiqueta)}</span>` : ''}</div>` : ''}
       <div class="ctrl" data-ctrl="${p.k}"></div>
       ${nota(p.revisar)}
+      </div>
     </li>`;
 
   const combo = (c, i) => `
     <article class="combo" data-combo="${i}">
+      ${c.foto ? `<div class="combo-foto">${foto(c.foto, `Combo ${c.familia} (foto ilustrativa)`, '', ' width="1200" height="750"')}<span>Foto ilustrativa</span></div>` : ''}
       <div class="combo-cab"><div><h3>${esc(c.familia)}</h3><p class="bajada">${esc(c.bajada)}</p></div>${c.veggie ? '<span class="etq veg">Veggie</span>' : ''}</div>
       <div class="tamanos" role="group" aria-label="Tamaño del combo ${esc(c.familia)}">
         ${c.tamanos.map((t, k) => `<button type="button" data-k="${k}" aria-pressed="${k === 0}">${t.piezas} piezas</button>`).join('')}
