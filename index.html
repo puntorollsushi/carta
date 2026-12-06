@@ -4,22 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carta · PuntoRoll Sushi</title>
-<meta name="description" content="Carta de PuntoRoll Sushi: entradas, comida rápida, combos, poke bowls y platos calientes.">
+<meta name="description" content="Armá tu pedido de PuntoRoll Sushi y mandalo por WhatsApp: entradas, comida rápida, combos, poke bowls y platos calientes.">
 <meta name="theme-color" content="#0B0B0B">
 <link rel="icon" href="assets/logo.png">
-<!-- Tipografías de la guía web de la marca (licencia libre OFL). Antes de publicar, conviene alojarlas junto a la página. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Tipografía del Manual de Marca Original (p. 4): sans serif neutra, Helvetica. Sin fuentes externas. Debra, 06/12/2026. -->
 <style>
   /* Paleta: Guía de Marca y Especificaciones Web de PuntoRoll Sushi */
   :root {
     --negro: #0B0B0B; --wasabi: #8DB626; --lima: #A4CD39; --arroz: #F6F5EE;
-    --oliva: #2B3618; --salmon: #E57A25;
+    --oliva: #2B3618; --salmon: #E57A25; --rojo: #B3261E; /* estrella de la serie de Navidad, descuentos y errores */
     --fondo-logo: #000000; /* el archivo original del logo trae fondo negro puro: portada, barra y pie lo igualan para que no se vea el recuadro */
     --tinta-suave: #4A4A44; --filete: #DEDBCD; --tarjeta: #FFFFFF;
-    --serif: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
-    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --titulo: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --ancho: 720px;
   }
   * { box-sizing: border-box; }
@@ -32,11 +29,9 @@
   .envoltura { max-width: var(--ancho); margin: 0 auto; padding: 0 20px; }
 
   /* Portada */
-  .portada { background: var(--fondo-logo); color: var(--arroz); text-align: center; padding: 48px 20px 36px; }
-  .portada img { width: min(300px, 78vw); margin: 0 auto; }
-  .kicker { font: 600 12px/1 var(--sans); letter-spacing: .25em; text-transform: uppercase; }
-  .portada .kicker { margin-top: 28px; color: var(--wasabi); }
-  .portada p { margin: 12px auto 0; max-width: 30ch; color: #CFCDC4; font-size: 15px; }
+  .portada { background: var(--fondo-logo); color: var(--arroz); text-align: center; padding: 30px 20px 22px; }
+  .portada img { width: min(230px, 62vw); margin: 0 auto; }
+  .portada p { margin: 16px auto 0; max-width: 36ch; color: #CFCDC4; font-size: 15px; }
 
   /* Navegación por secciones */
   .nav { position: sticky; top: 0; z-index: 20; background: var(--fondo-logo); border-bottom: 1px solid var(--oliva); }
@@ -47,75 +42,147 @@
   .nav a[aria-current="true"] { background: var(--wasabi); border-color: var(--wasabi); color: var(--negro); }
 
   /* Secciones */
-  section.seccion { padding: 44px 0 8px; }
-  .seccion h2 { font: 700 40px/1 var(--serif); margin: 0; letter-spacing: -.01em; }
+  section.seccion { padding: 34px 0 4px; }
+  .seccion h2 { font: 700 32px/1.05 var(--titulo); margin: 0; letter-spacing: -.02em; }
   .seccion .bajada { margin: 8px 0 0; color: var(--tinta-suave); }
-  .lista { list-style: none; margin: 20px 0 0; padding: 0; }
-  .plato { padding: 18px 0; border-top: 1px solid var(--filete); }
-  .plato:last-child { border-bottom: 1px solid var(--filete); }
+  .lista { list-style: none; margin: 14px 0 0; padding: 0; }
+  /* Plato: texto a la izquierda, foto con el botón encima a la derecha */
+  .plato { display: grid; grid-template-columns: minmax(0,1fr) 104px; column-gap: 16px; padding: 16px 0; border-top: 1px solid var(--filete); }
+  .plato.con-foto { padding-bottom: 22px; }
+  .plato h3, .plato h4 { margin: 0; font: 600 17px/1.3 var(--sans); }
   .fila { display: flex; align-items: baseline; gap: 16px; }
   .fila h3 { flex: 1; margin: 0; font: 600 17px/1.3 var(--sans); }
   .cant { font-weight: 400; color: var(--tinta-suave); white-space: nowrap; }
   .precio { font: 700 17px/1.3 var(--sans); white-space: nowrap; }
-  .plato p { margin: 6px 0 0; color: var(--tinta-suave); font-size: 15px; max-width: 52ch; }
-  .etiquetas { display: flex; gap: 6px; margin-top: 10px; }
-  .etq { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
-         padding: 6px 9px; border-radius: 999px; border: 1px solid var(--negro); }
+  .plato p { margin: 4px 0 0; color: var(--tinta-suave); font-size: 14.5px; line-height: 1.4; max-width: 52ch; }
+  .pie-plato { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; }
+  .pie-plato .precio span { font-weight: 400; color: var(--tinta-suave); }
+  .lado { position: relative; display: flex; align-items: center; justify-content: flex-end; }
+  .plato.con-foto .lado { display: block; }
+  .miniatura { width: 104px; height: 104px; object-fit: cover; border-radius: 14px; background: var(--filete); }
+  .plato.con-foto .ctrl { position: absolute; top: 70px; right: -4px; }
+  .plato.con-foto .ctrl:has(.paso) { right: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chips button { min-height: 40px; padding: 0 13px; border: 1.5px solid #8E8B7E; border-radius: 999px; background: var(--tarjeta); font-weight: 600; font-size: 14px; cursor: pointer; }
+  .chips button[aria-pressed="true"] { background: var(--negro); border-color: var(--negro); color: var(--arroz); }
+  .chips.falta button { border-color: var(--rojo); }
+  .etq { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--sans);
+         padding: 5px 9px; border-radius: 999px; border: 1px solid var(--negro); }
   .etq.veg::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--wasabi); }
   .etq.comp { background: var(--negro); color: var(--arroz); }
 
-  /* Fotos (de banco, ilustrativas) */
-  .plato.con-foto { display: grid; grid-template-columns: minmax(0,1fr) 92px; column-gap: 16px; align-items: start; }
-  .miniatura { width: 92px; height: 92px; object-fit: cover; border-radius: 12px; background: var(--filete); grid-column: 2; grid-row: 1; }
-  .plato.con-foto > .texto { grid-column: 1; grid-row: 1; min-width: 0; }
-  .plato.con-foto .fila { flex-wrap: wrap; column-gap: 12px; row-gap: 2px; }
-  .combo-foto { position: relative; margin: -22px -20px 18px; }
-  .combo-foto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 15px 15px 0 0; background: var(--filete); }
+  /* Adicionales: una línea por plato */
+  .compacta .plato { padding: 5px 0; align-items: center; }
+  .compacta .texto { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .compacta .pie-plato { margin: 0; }
+
+  /* Rolls: familias plegadas */
+  .grupos { margin-top: 14px; border-bottom: 1px solid var(--filete); }
+  .grupo { border-top: 1px solid var(--filete); }
+  .grupo summary { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 0; list-style: none; cursor: pointer; }
+  .grupo summary::-webkit-details-marker { display: none; }
+  .grupo summary > div { flex: 1; min-width: 0; }
+  .grupo h3 { margin: 0; font: 700 19px/1.25 var(--titulo); letter-spacing: -.01em; }
+  .grupo summary span { color: var(--tinta-suave); font-size: 14.5px; }
+  .grupo summary b.cuantos { min-width: 26px; padding: 5px 8px; border-radius: 999px; background: var(--wasabi); color: var(--negro); font: 700 14px/1.15 var(--sans); text-align: center; }
+  .grupo summary svg { flex: none; width: 22px; height: 22px; margin-right: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .grupo[open] summary svg { transform: rotate(180deg); }
+  .grupo summary:focus-visible { outline: 3px solid var(--wasabi); outline-offset: 2px; }
+  .grupo .lista { margin: 0 0 10px; }
+  .grupo .plato { padding: 10px 0; }
+
+  .combo-foto { position: relative; }
+  .combo-foto img { width: 100%; height: 146px; object-fit: cover; background: var(--filete); }
   .nota-fotos { font: 500 11px/1 var(--sans); letter-spacing: .04em; }
   .combo-foto span { position: absolute; right: 8px; bottom: 6px; font: 400 7px/1 var(--sans); letter-spacing: .03em; color: rgba(255,255,255,.62); text-shadow: 0 0 3px rgba(0,0,0,.45); pointer-events: none; }
   .portada .nota-fotos { margin-top: 10px; color: #8f8d86; }
 
   /* Combos */
-  .combos { display: grid; gap: 16px; margin-top: 20px; }
-  .combo { background: var(--tarjeta); border: 1px solid var(--filete); border-radius: 16px; padding: 22px 20px 18px; }
+  .combos { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; margin-top: 16px; }
+  .combo { background: var(--tarjeta); border: 1px solid var(--filete); border-radius: 16px; overflow: hidden; }
+  .combo-info { padding: 16px 18px; }
   .combo-cab { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-  .combo h3 { margin: 0; font: 700 30px/1 var(--serif); }
-  .combo .bajada { margin: 6px 0 0; font-size: 15px; color: var(--tinta-suave); }
-  .tamanos { display: flex; gap: 6px; margin-top: 18px; padding: 4px; background: var(--arroz); border-radius: 999px; width: max-content; max-width: 100%; }
+  .combo h3 { margin: 0; font: 700 22px/1.1 var(--titulo); letter-spacing: -.01em; }
+  .combo .bajada { margin: 4px 0 0; font-size: 14.5px; color: var(--tinta-suave); }
+  .tamanos { display: flex; gap: 6px; margin-top: 19px; padding: 4px; background: var(--arroz); border-radius: 999px; width: max-content; max-width: 100%; }
   .tamanos button { border: 0; background: transparent; padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; }
   .tamanos button[aria-pressed="true"] { background: var(--negro); color: var(--arroz); }
   .tamanos button:focus-visible, .nav a:focus-visible, .ver:focus-visible, .cta:focus-visible { outline: 3px solid var(--wasabi); outline-offset: 2px; }
-  .monto { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--filete); }
-  .monto .grande { font: 700 32px/1 var(--sans); letter-spacing: -.01em; }
-  .monto .pieza { font-size: 13px; color: var(--tinta-suave); text-align: right; }
-  .trae { list-style: none; margin: 12px 0 0; padding: 0; columns: 2; column-gap: 20px; }
-  .trae li { break-inside: avoid; padding: 5px 0; font-size: 15px; }
-  .trae b { display: inline-block; min-width: 2.2ch; font-weight: 700; }
-  .trae .d { display: none; color: var(--tinta-suave); font-size: 13.5px; margin: 2px 0 4px 2.6ch; line-height: 1.4; }
-  .combo.detalle .trae { columns: 1; }
+  .trae { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14.5px; line-height: 1.5; }
+  .trae li { display: inline; }
+  .trae li:not(:last-child)::after { content: ', '; }
+  .trae .d { display: none; color: var(--tinta-suave); font-size: 14px; line-height: 1.4; }
+  .combo.detalle .trae li { display: block; padding: 5px 0; }
+  .combo.detalle .trae li::after { content: none; }
   .combo.detalle .trae .d { display: block; }
-  .ver { margin-top: 10px; border: 0; background: none; padding: 8px 0; font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .combo .ver { border: 0; background: none; min-height: 40px; padding: 6px 0; font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .combo-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--filete); }
+  .monto .grande { font: 700 25px/1.15 var(--sans); letter-spacing: -.01em; white-space: nowrap; }
+  .monto .antes { font-size: 15px; margin-right: 4px; }
+  .monto .pieza { display: block; font-size: 13px; color: var(--tinta-suave); }
+  .combo-pie .btn-agregar { height: 48px; padding: 0 24px; border-color: var(--wasabi); background: var(--wasabi); color: var(--negro); font-size: 16px; }
+  .combo-pie .btn-agregar:hover { background: var(--lima); }
 
   /* Cierre */
   footer { background: var(--fondo-logo); color: var(--arroz); margin-top: 56px; padding: 44px 20px 120px; text-align: center; }
   footer .rollcito { width: 150px; margin: 0 auto; }
-  footer h2 { font: 700 34px/1 var(--serif); margin: 16px 0 6px; }
+  footer h2 { font: 700 28px/1.1 var(--titulo); margin: 16px 0 6px; }
   footer p { margin: 0 auto; color: #CFCDC4; max-width: 34ch; }
   footer .ig { display: inline-block; margin-top: 18px; color: var(--wasabi); font-weight: 600; text-decoration: none; }
   footer .logo-pie { width: 150px; margin: 36px auto 0; opacity: .9; }
 
   /* Pedido: agregar desde la carta */
-  .ctrl { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; min-height: 44px; }
+  .ctrl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 44px; }
+  .mas { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 3px solid var(--arroz); border-radius: 50%; background: var(--wasabi); color: var(--negro); cursor: pointer; }
+  .mas:hover { background: var(--lima); }
+  .mas svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+  .plato .paso { width: 104px; justify-content: space-between; }
+  .plato .paso button { width: 37px; }
+  .plato .paso output { min-width: 0; }
   .btn-agregar { border: 1.5px solid var(--negro); background: transparent; border-radius: 999px; padding: 0 18px; height: 44px; font-weight: 700; font-size: 14px; cursor: pointer; }
   .btn-agregar:hover { background: var(--negro); color: var(--arroz); }
   .paso { display: inline-flex; align-items: center; border-radius: 999px; height: 44px; background: var(--negro); color: var(--arroz); }
   .paso button { width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font-size: 20px; font-weight: 600; cursor: pointer; }
   .paso output { min-width: 2.4ch; text-align: center; font-weight: 700; }
-  .en-pedido { font-size: 13px; color: var(--tinta-suave); }
-  select.opcion { height: 44px; border: 1.5px solid var(--filete); border-radius: 999px; padding: 0 14px; background: var(--tarjeta); color: var(--negro); font: 500 14px var(--sans); }
-  .btn-combo { display: block; width: 100%; margin-top: 16px; border: 0; background: var(--wasabi); color: var(--negro); font: 700 16px/1.2 var(--sans); padding: 16px; border-radius: 999px; cursor: pointer; }
-  .btn-combo:hover { background: var(--lima); }
-  .combo .en-pedido { display: block; text-align: center; margin-top: 8px; min-height: 1.4em; }
+
+  /* Precios con promo */
+  .antes { color: var(--tinta-suave); font-weight: 400; text-decoration: line-through; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tamanos button { position: relative; min-height: 44px; }
+  @media (max-width: 380px) { .tamanos .pz { display: none; } .tamanos button { min-width: 64px; } }
+  .tamanos .off { position: absolute; top: -13px; right: -2px; padding: 4px 7px; border-radius: 999px; background: var(--rojo); color: #fff; font-size: 12px; line-height: 1; }
+
+  /* Promo: franja negra, continúa la portada */
+  .promo { background: var(--fondo-logo); color: var(--arroz); padding: 28px 0 26px; }
+  .promo-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .promo-cab p { margin: 0; color: var(--lima); font-weight: 600; font-size: 15px; }
+  .promo-cab h2 { margin: 4px 0 0; font: 700 26px/1.1 var(--titulo); letter-spacing: -.02em; }
+  .estrella { flex: none; width: 54px; height: 54px; }
+  /* En el celular las tarjetas se deslizan de costado; en pantallas grandes entran todas */
+  .promo ul { list-style: none; display: flex; gap: 12px; margin: 16px -20px 0; padding: 0 20px 4px; scroll-padding: 0 20px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .promo ul::-webkit-scrollbar { display: none; }
+  .promo li { position: relative; flex: 0 0 min(250px, 74vw); scroll-snap-align: start; overflow: hidden; border-radius: 14px; background: #1c1c1a; }
+  .promo li > img, .promo .sin-foto { width: 100%; height: 92px; object-fit: cover; }
+  .promo .sin-foto { display: grid; place-items: center; }
+  .promo li > div { padding: 12px 12px 8px 14px; }
+  .promo h3 { margin: 0 0 2px; font: 700 18px/1.25 var(--sans); }
+  .promo .tam { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; }
+  .promo .off { display: inline-block; margin-left: 4px; padding: 4px 7px; border-radius: 999px; background: var(--rojo); color: #fff; font: 600 12px/1 var(--sans); }
+  .promo .ir { display: inline-block; padding: 4px 0; color: #CFCDC4; font-size: 14px; text-underline-offset: 3px; }
+  .promo .pr b { display: block; font-size: 19px; line-height: 1.2; }
+  .promo .antes { color: #A9A79E; font-size: 14px; }
+  .promo .ctrl { margin: 0; flex: none; }
+  .promo .mas { border-color: #1c1c1a; }
+  .promo .paso { background: #34342f; }
+  .promo .paso button { width: 34px; }
+  .promo .legal { margin: 12px 0 0; color: #A9A79E; font-size: 13px; }
+
+  /* Repetir el último pedido */
+  .repetir { background: var(--tarjeta); border-bottom: 1px solid var(--filete); }
+  .repetir .envoltura { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .repetir div div { flex: 1; min-width: 0; }
+  .repetir b { display: block; font-size: 15px; }
+  .repetir span { display: block; color: var(--tinta-suave); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* Barra del pedido */
   .barra-pedido { position: fixed; inset: auto 0 0 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: none; }
@@ -125,36 +192,73 @@
   .barra-pedido .n { display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: 999px; background: var(--wasabi); color: var(--negro); font-size: 14px; }
   .barra-pedido .t { margin-left: auto; }
 
-  /* Hoja del pedido */
-  dialog.hoja { width: 100%; max-width: var(--ancho); max-height: 92dvh; margin: auto auto 0; border: 0; border-radius: 20px 20px 0 0; padding: 0; background: var(--arroz); color: var(--negro); }
+  /* Hoja del pedido: cabecera y total fijos, se desplaza el medio */
+  dialog.hoja { width: 100%; max-width: var(--ancho); height: 94dvh; max-height: 94dvh; margin: auto auto 0; border: 0; border-radius: 20px 20px 0 0; padding: 0; background: var(--arroz); color: var(--negro); overflow: hidden; }
+  dialog.hoja[open] { display: flex; flex-direction: column; }
   dialog.hoja::backdrop { background: rgba(0,0,0,.6); }
-  .hoja-cab { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: var(--arroz); border-bottom: 1px solid var(--filete); }
-  .hoja-cab h2 { margin: 0; font: 700 30px/1 var(--serif); }
-  .cerrar { border: 0; background: var(--negro); color: var(--arroz); width: 40px; height: 40px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; }
-  .hoja-cuerpo { padding: 4px 20px 24px; }
+  .hoja-cab { flex: none; display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--filete); }
+  .hoja-cab h2 { flex: 1; margin: 0; font: 700 22px/1.1 var(--titulo); letter-spacing: -.01em; }
+  .hoja-cab h2:focus { outline: none; }
+  .redondo { flex: none; display: grid; place-items: center; border: 0; background: var(--negro); color: var(--arroz); width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+  .redondo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #volver { background: transparent; color: var(--negro); margin-left: -12px; }
+  .hoja-cuerpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 28px; }
+  .hoja-pie { flex: none; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--tarjeta); border-top: 1px solid var(--filete); }
   .items { list-style: none; margin: 0; padding: 0; }
   .item { padding: 16px 0; border-bottom: 1px solid var(--filete); }
   .item .fila h3 { font-size: 16px; }
+  .item .precio { text-align: right; }
+  .item .precio .antes { display: block; font-size: 14px; }
   .item .det { color: var(--tinta-suave); font-weight: 400; }
   .item .ctrl { margin-top: 10px; }
-  .btn-texto { border: 0; background: none; padding: 8px 0; font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--negro); }
-  .campo { display: block; margin-top: 16px; }
-  .campo span { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
-  .campo input, .campo textarea { width: 100%; border: 1.5px solid var(--filete); border-radius: 12px; padding: 12px 14px; background: var(--tarjeta); color: var(--negro); font: 400 16px/1.4 var(--sans); }
+  .btn-texto { border: 0; background: none; min-height: 44px; padding: 8px 0; font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--negro); }
+  .bloque { margin: 28px 0 0; padding: 0; border: 0; min-width: 0; }
+  .bloque > h3, .bloque > legend { margin: 0 0 10px; padding: 0; font: 700 18px/1.25 var(--sans); }
+  .campo { display: block; margin-top: 14px; }
+  .campo > span { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .campo > span i { font-style: normal; font-weight: 400; color: var(--tinta-suave); }
+  .campo input, .campo textarea, .cupon input { width: 100%; min-height: 48px; border: 1.5px solid #8E8B7E; border-radius: 12px; padding: 12px 14px; background: var(--tarjeta); color: var(--negro); font: 400 16px/1.4 var(--sans); -webkit-appearance: none; appearance: none; }
   .campo textarea { min-height: 72px; resize: vertical; }
-  .campo input:focus, .campo textarea:focus, select.opcion:focus { outline: 2px solid var(--wasabi); border-color: var(--wasabi); }
+  .campo input:focus, .campo textarea:focus, .cupon input:focus { outline: 3px solid var(--wasabi); outline-offset: 0; border-color: var(--negro); }
+  [aria-invalid="true"] { border-color: var(--rojo) !important; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
   .item .campo { margin-top: 8px; }
-  .total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; font: 700 22px/1 var(--sans); }
-  .btn-wa { display: block; width: 100%; margin-top: 18px; border: 0; text-align: center; text-decoration: none; background: var(--wasabi); color: var(--negro); font: 700 17px/1.2 var(--sans); padding: 18px; border-radius: 999px; cursor: pointer; }
+  .opciones { display: grid; gap: 8px; }
+  .opciones.par { grid-template-columns: 1fr 1fr; }
+  .opciones label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; border: 1.5px solid #8E8B7E; border-radius: 12px; background: var(--tarjeta); font-weight: 600; cursor: pointer; }
+  .opciones input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--negro); }
+  .opciones label:has(:checked) { border-color: var(--negro); box-shadow: inset 0 0 0 1px var(--negro); }
+  .opciones label:has(:focus-visible) { outline: 3px solid var(--wasabi); outline-offset: 2px; }
+  .ayuda { margin: 10px 0 0; font-size: 14px; color: var(--tinta-suave); }
+  .error { color: var(--rojo); font-size: 14px; font-weight: 600; margin: 6px 0 0; }
+  .sugeridos { list-style: none; margin: 0; padding: 0; }
+  .sugeridos li { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+  .sugeridos li > div { flex: 1; font-size: 15px; line-height: 1.35; }
+  .sugeridos li b { display: block; font-weight: 600; }
+  .cupon { display: flex; gap: 8px; }
+  .cupon input { text-transform: uppercase; }
+  .cupon .btn-agregar { height: 48px; }
+  .cupon-ok { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; border-radius: 12px; background: #E6EFCB; font-size: 15px; }
+  .cuentas { margin: 0; font-size: 15px; }
+  .cuentas div { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+  .cuentas dd { margin: 0; white-space: nowrap; }
+  .cuentas .ahorro { color: #4C6410; font-weight: 600; }
+  .cuentas .total { font: 700 20px/1.3 var(--sans); padding-top: 6px; }
+  .btn-wa { display: block; width: 100%; margin-top: 12px; border: 0; text-align: center; text-decoration: none; background: var(--wasabi); color: var(--negro); font: 700 17px/1.2 var(--sans); padding: 17px; border-radius: 999px; cursor: pointer; }
   .btn-wa:hover { background: var(--lima); }
-  .ayuda { margin: 10px 0 0; font-size: 13px; color: var(--tinta-suave); text-align: center; }
-  .error { color: #9B2C00; font-size: 14px; font-weight: 600; margin-top: 6px; }
-  .vacio { text-align: center; padding: 32px 0 8px; color: var(--tinta-suave); }
-  .vacio img { width: 120px; margin: 0 auto 12px; }
-  .aviso { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 40; background: var(--negro); color: var(--arroz); padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s; }
-  .aviso.ver { opacity: 1; }
+  .btn-sec { background: transparent; box-shadow: inset 0 0 0 1.5px var(--negro); }
+  .btn-sec:hover { background: var(--filete); }
+  .vacio { text-align: center; padding: 36px 0 8px; }
+  .vacio img { width: 130px; margin: 0 auto 14px; }
+  .vacio h3 { margin: 0 0 8px; font: 700 24px/1.15 var(--titulo); letter-spacing: -.01em; }
+  .vacio p { margin: 0 auto 10px; max-width: 34ch; color: var(--tinta-suave); }
+  .vacio .vuelve { max-width: none; margin: 22px 0 0; padding: 18px; border-radius: 16px; background: var(--negro); color: var(--arroz); font-size: 16px; }
+  .aviso { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 32px); background: var(--negro); color: var(--arroz); padding: 10px 18px; border-radius: 22px; font-size: 14px; font-weight: 600; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+  .aviso.ver { opacity: 1; visibility: visible; }
+  .aviso button { border: 0; background: none; min-height: 32px; padding: 0; color: var(--lima); font-weight: 700; text-decoration: underline; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .aviso { transition: none; } }
-  .btn-agregar:focus-visible, .paso button:focus-visible, .btn-combo:focus-visible, .barra-pedido button:focus-visible, .cerrar:focus-visible, .btn-wa:focus-visible, .btn-texto:focus-visible { outline: 3px solid var(--wasabi); outline-offset: 2px; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--wasabi); outline-offset: 2px; }
+  [hidden] { display: none !important; }
 
   /* Notas internas: solo con ?revision */
   .nota-rev { display: none; }
@@ -164,9 +268,15 @@
   body.revision .aviso-rev { display: block; background: var(--salmon); color: var(--negro); text-align: center; font: 600 13px/1.4 var(--sans); padding: 8px 16px; }
 
   @media (min-width: 760px) {
-    .portada { padding: 72px 20px 52px; }
-    .seccion h2 { font-size: 52px; }
-    .combos { grid-template-columns: 1fr 1fr; }
+    .portada { padding: 48px 20px 34px; }
+    .seccion h2 { font-size: 40px; }
+    /* un combo por fila, con la foto al costado: así las alturas nunca dejan huecos */
+    .combo.con-foto { display: grid; grid-template-columns: 270px minmax(0,1fr); }
+    .combo-foto img { position: absolute; inset: 0; height: 100%; }
+    .combo-info { padding: 20px 22px; }
+    .promo ul { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); margin: 16px 0 0; padding: 0; overflow: visible; }
+    .promo li { grid-column: span 2; }
+    .promo li:nth-child(3n+1):nth-last-child(2), .promo li:nth-child(3n+2):last-child { grid-column: span 3; }
   }
 </style>
 <script src="carta.js"></script>
@@ -175,14 +285,14 @@
 <div class="aviso-rev">Modo revisión · borrador con datos por confirmar con la dueña</div>
 <header class="portada">
   <img src="assets/logo.png" alt="PuntoRoll Sushi" width="900" height="311">
-  <div class="kicker">Carta</div>
-  <p>Rolls, combos, poke bowls y platos calientes.</p>
- 
+  <p>Armá tu pedido acá y mandalo por WhatsApp. Con envío o retiro.</p>
 </header>
 <nav class="nav" aria-label="Secciones de la carta"><ul id="nav"></ul></nav>
+<div id="repetir"></div>
+<div id="promo-lugar"></div>
 <main class="envoltura" id="carta"></main>
 <footer>
-  <img class="rollcito" src="assets/rollcito.png" alt="Rollcito, el personaje de PuntoRoll" width="500" height="526" loading="lazy">
+  <img class="rollcito" id="rollcito" src="assets/rollcito.png" alt="Rollcito, el personaje de PuntoRoll" width="500" height="526" loading="lazy">
   <h2>¿Ya elegiste?</h2>
   <p>Armá la mesa a tu gusto y compartila.</p>
   <a class="ig" id="ig" href="#"></a>
@@ -191,64 +301,178 @@
    <p class="nota-fotos">Las fotos son ilustrativas.</p>
 </footer>
 <div class="barra-pedido" id="barra"><button type="button" id="abrir"><span class="n" id="barra-n">0</span><span>Ver pedido</span><span class="t" id="barra-t"></span></button></div>
-<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 <dialog class="hoja" id="hoja" aria-labelledby="hoja-t">
-  <div class="hoja-cab"><h2 id="hoja-t">Tu pedido</h2><button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">×</button></div>
+  <div class="hoja-cab">
+    <button type="button" class="redondo" id="volver" aria-label="Volver al pedido" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="hoja-t" tabindex="-1">Tu pedido</h2>
+    <button type="button" class="redondo" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
   <div class="hoja-cuerpo" id="hoja-cuerpo"></div>
+  <div class="hoja-pie" id="hoja-pie"></div>
 </dialog>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<template id="t-estrella"><svg class="estrella" viewBox="-50 -50 100 100" aria-hidden="true"><path fill="#eb6851" d="M0,0 12.4,-8.4 49.0,-9.9z"/><path fill="#a62932" d="M0,0 49.0,-9.9 14.7,2.9z"/><path fill="#db4d41" d="M0,0 14.7,2.9 33.8,22.4z"/><path fill="#ba3334" d="M0,0 33.8,22.4 8.4,12.4z"/><path fill="#eb6851" d="M0,0 8.4,12.4 9.9,49.0z"/><path fill="#a62932" d="M0,0 9.9,49.0 -2.9,14.7z"/><path fill="#db4d41" d="M0,0 -2.9,14.7 -22.4,33.8z"/><path fill="#ba3334" d="M0,0 -22.4,33.8 -12.4,8.4z"/><path fill="#eb6851" d="M0,0 -12.4,8.4 -49.0,9.9z"/><path fill="#a62932" d="M0,0 -49.0,9.9 -14.7,-2.9z"/><path fill="#db4d41" d="M0,0 -14.7,-2.9 -33.8,-22.4z"/><path fill="#ba3334" d="M0,0 -33.8,-22.4 -8.4,-12.4z"/><path fill="#eb6851" d="M0,0 -8.4,-12.4 -9.9,-49.0z"/><path fill="#a62932" d="M0,0 -9.9,-49.0 2.9,-14.7z"/><path fill="#db4d41" d="M0,0 2.9,-14.7 22.4,-33.8z"/><path fill="#ba3334" d="M0,0 22.4,-33.8 12.4,-8.4z"/></svg></template>
 
 <script>
 (() => {
   const C = window.CARTA;
   const $ = (s, r = document) => r.querySelector(s);
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const precio = n => `${C.moneda} ${Math.round(n).toLocaleString('es-AR')}`;
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const precio = n => `${C.moneda} ${Math.round(n).toLocaleString('es-AR')}`;
   const nota = t => t ? `<div class="nota-rev">${esc(t)}</div>` : '';
-  if (new URLSearchParams(location.search).has('revision')) document.body.classList.add('revision');
+  const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const params = new URLSearchParams(location.search);
+  if (params.has('revision')) document.body.classList.add('revision');
 
-  /* ───── Pedido ───── */
-  const CLAVE = 'puntoroll-pedido-v1';
-  let pedido = { items: [], nombre: '', nota: '' };
-  try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g && Array.isArray(g.items)) pedido = { ...pedido, ...g }; } catch (e) {}
+  /* ───── Fechas (hora argentina) ───── */
+  // Solo en la computadora de trabajo: ?fecha=2027-01-05 simula otro día.
+  const local = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+  const ahora = () => local && params.get('fecha') ? new Date(params.get('fecha') + 'T12:00:00-03:00') : new Date();
+  const vencido = x => x.hasta && ahora() > new Date(x.hasta + 'T23:59:59-03:00');
+  const enFecha = x => !vencido(x) && (!x.desde || ahora() >= new Date(x.desde + 'T00:00:00-03:00'));
+  const hoyISO = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(ahora());
+  const fechaLarga = iso => new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
+  const diaMes = iso => iso.split('-').reverse().slice(0, 2).join('/');
+
+  /* ───── Catálogo: el precio sale siempre de carta.js, nunca del celular ───── */
+  const cat = {};
+  const combos = C.secciones.flatMap(s => s.combos || []);
+  const claveCombo = (f, n) => `combo-${slug(f)}-${n}`;
+  // los rolls sueltos toman nombre y descripción de C.rolls
+  C.secciones.forEach(s => (s.grupos || []).forEach(g => {
+    g.platos = g.rolls.map(id => ({ nombre: C.rolls[id].nombre, enPedido: `Roll ${C.rolls[id].nombre}`, cantidad: 'x 5', precio: g.precio, desc: C.rolls[id].desc, veggie: C.rolls[id].veggie, revisar: C.rolls[id].revisar }));
+  }));
+  const platosDe = s => [...(s.platos || []), ...(s.grupos || []).flatMap(g => g.platos)];
+  C.secciones.forEach(s => platosDe(s).forEach(p => {
+    p.k = slug(p.enPedido || p.nombre);
+    if (p.porciones) p.precio = p.porciones[0][1];
+    const base = { nombre: `${p.enPedido || p.nombre}${p.cantidad ? ' ' + p.cantidad : ''}`, regular: p.precio, pista: p.pista, seccion: s.id, porciones: p.porciones };
+    if (p.opciones) p.opciones.forEach(o => { cat[`${p.k}|${slug(o)}`] = { ...base, detalle: o }; });
+    else cat[p.k] = { ...base, detalle: '', plato: p };
+  }));
+  combos.forEach(c => c.tamanos.forEach(t => {
+    cat[claveCombo(c.familia, t.piezas)] = { nombre: `Combo ${c.familia}`, detalle: `${t.piezas} piezas`, regular: t.precio, seccion: 'combos' };
+  }));
+  const grupos = C.secciones.flatMap(s => s.grupos || []);
+  const platos = Object.fromEntries(C.secciones.flatMap(s => platosDe(s).map(p => [p.k, p])));
+
+  const P = C.promo;
+  const promoViva = () => !!(P && P.activa && enFecha(P));
+  const enPromo = k => promoViva() ? P.combos.find(x => claveCombo(x.familia, x.piezas) === k && cat[k] && x.precio < cat[k].regular) : undefined;
+  const valor = k => enPromo(k)?.precio ?? cat[k].regular;
+  // Nigiris, geishas y sashimis: cada toque suma la porción más chica y se cobra la mejor combinación (6 piezas = x 4 + x 2).
+  const importe = (k, cant, unidad = valor(k)) => {
+    const po = cat[k].porciones; if (!po) return unidad * cant;
+    let faltan = cant * po[0][0], total = 0;
+    [...po].sort((a, b) => b[0] - a[0]).forEach(([n, pr]) => { total += Math.floor(faltan / n) * pr; faltan %= n; });
+    return total;
+  };
+  const piezas = (k, cant) => cat[k].porciones ? cant * cat[k].porciones[0][0] : 0;
+  const pct = k => Math.round((1 - valor(k) / cat[k].regular) * 100);
+  const dosPrecios = k => enPromo(k)
+    ? `<span class="antes"><span class="sr">Precio regular </span>${precio(cat[k].regular)}</span> <b><span class="sr">Precio con promo </span>${precio(valor(k))}</b>` : `<b>${precio(valor(k))}</b>`;
+
+  /* ───── Pedido (queda guardado en este celular) ───── */
+  const CLAVE = 'puntoroll-pedido-v2';
+  const datosVacios = { nombre: '', entrega: '', calle: '', piso: '', localidad: '', referencia: '', dia: '', pago: '', pagaCon: '', nota: '' };
+  let pedido = { items: [], datos: { ...datosVacios }, cupon: '', ultimo: null };
+  try {
+    const g = JSON.parse(localStorage.getItem(CLAVE));
+    if (g && Array.isArray(g.items)) pedido = { ...pedido, ...g, datos: { ...datosVacios, ...g.datos } };
+  } catch (e) {}
+  const validos = l => (Array.isArray(l) ? l : []).filter(i => cat[i.k] && i.cant > 0).map(i => ({ k: i.k, cant: i.cant, nota: i.nota || '' }));
+  const sacados = pedido.items.length - validos(pedido.items).length;
+  pedido.items = validos(pedido.items);
+  pedido.ultimo = validos(pedido.ultimo);
+  if (pedido.datos.dia && pedido.datos.dia < hoyISO()) pedido.datos.dia = '';
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(pedido)); } catch (e) {} };
-  const total = () => pedido.items.reduce((a, i) => a + i.precio * i.cant, 0);
-  const unidades = () => pedido.items.reduce((a, i) => a + i.cant, 0);
-  const buscar = k => pedido.items.find(i => i.k === k);
-  let avisoT;
-  const avisar = t => { const a = $('#aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('ver'), 1600); };
 
-  function agregar(item) {
-    const ex = buscar(item.k);
-    if (ex) ex.cant++; else pedido.items.push({ ...item, cant: 1, nota: '' });
-    cambio(); avisar(`Agregado: ${item.nombre}${item.detalle ? ' · ' + item.detalle : ''}`);
+  const unidades = () => pedido.items.reduce((a, i) => a + (cat[i.k].porciones ? 1 : i.cant), 0);
+  const buscar = k => pedido.items.find(i => i.k === k);
+
+  /* ───── Cupones ───── */
+  const cupones = () => (C.cupones || []).filter(c => c.activo && enFecha(c));
+  const cuponDe = cod => cupones().find(c => c.codigo.toUpperCase() === String(cod).trim().toUpperCase());
+  const textoCupon = c => c.tipo === 'regalo' ? `${c.regalo} de regalo` : c.tipo === 'porcentaje' ? `${c.valor} % de descuento` : `${precio(c.valor)} de descuento`;
+
+  function cuentas() {
+    let regular = 0, conPromo = 0, base = 0;
+    pedido.items.forEach(i => {
+      regular += importe(i.k, i.cant, cat[i.k].regular); conPromo += importe(i.k, i.cant);
+      if (!enPromo(i.k)) base += importe(i.k, i.cant, cat[i.k].regular); // el cupón no se suma a la promo
+    });
+    const c = cuponDe(pedido.cupon); let baja = 0, falta = 0;
+    if (c) {
+      falta = Math.max(0, (c.minimo || 0) - base);
+      if (!falta && base > 0) {
+        if (c.tipo === 'porcentaje') baja = Math.min(Math.round(base * c.valor / 100), c.tope || Infinity);
+        if (c.tipo === 'monto') baja = Math.min(c.valor, base);
+      }
+    }
+    return { regular, promo: regular - conPromo, cupon: c, falta, aplica: !!c && !falta && base > 0, baja, total: conPromo - baja };
+  }
+  const sena = t => pedido.datos.pago === 'efectivo' && C.senaEfectivo > 0 ? Math.ceil(t * C.senaEfectivo / 100 / 100) * 100 : 0;
+
+  /* ───── Avisos con deshacer ───── */
+  let avisoT;
+  function avisar(t, deshacer) {
+    const a = $('#aviso');
+    // dentro de la hoja abierta, para que se vea por encima
+    ($('#hoja').open ? $('#hoja') : document.body).append(a);
+    a.textContent = t;
+    if (deshacer) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Deshacer'; b.onclick = () => { deshacer(); a.classList.remove('ver'); }; a.append(b); }
+    a.classList.add('ver'); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('ver'), deshacer ? 5000 : 1800);
+  }
+
+  function agregar(k) {
+    const ex = buscar(k);
+    if (ex) ex.cant++; else pedido.items.push({ k, cant: 1, nota: '' });
+    cambio(); avisar(`Agregado: ${piezas(k, 1) ? piezas(k, 1) + ' ' : ''}${cat[k].nombre}${cat[k].detalle ? ' · ' + cat[k].detalle : ''}`);
   }
   function sumar(k, d) {
     const it = buscar(k); if (!it) return;
-    it.cant += d; if (it.cant <= 0) pedido.items = pedido.items.filter(i => i !== it);
-    cambio();
+    if (it.cant + d <= 0) {
+      const antes = pedido.items.slice(); pedido.items = pedido.items.filter(i => i !== it); cambio();
+      avisar(`Sacaste ${cat[k].nombre}`, () => { pedido.items = antes; cambio(); });
+      return;
+    }
+    it.cant += d; cambio();
   }
-  function cambio() { guardar(); pintarBarra(); pintarControles(); if ($('#hoja').open) pintarHoja(); }
+  function cambio() { guardar(); pintarBarra(); pintarControles(); pintarRepetir(); if ($('#hoja').open) pintarHoja(); }
 
-  const paso = (k, n, nombre) => `<span class="paso"><button type="button" data-menos="${esc(k)}" aria-label="Quitar uno de ${esc(nombre)}">−</button><output aria-live="polite">${n}</output><button type="button" data-mas="${esc(k)}" aria-label="Sumar uno de ${esc(nombre)}">+</button></span>`;
+  const paso = k => `<span class="paso"><button type="button" data-menos="${k}" aria-label="Quitar ${piezas(k, 1) || 'uno'} de ${esc(cat[k].nombre)}">−</button><output>${piezas(k, buscar(k).cant) || buscar(k).cant}</output><button type="button" data-mas="${k}" aria-label="Sumar ${piezas(k, 1) || 'uno'} de ${esc(cat[k].nombre)}">+</button></span>`;
+  const botonera = k => buscar(k) ? paso(k) : `<button type="button" class="btn-agregar" data-agregar="${k}" aria-label="Agregar ${esc(cat[k].nombre)} ${esc(cat[k].detalle)}">Agregar</button>`;
+
+  const MAS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  const redondo = k => buscar(k) ? paso(k) : `<button type="button" class="mas" data-agregar="${k}" aria-label="Agregar ${piezas(k, 1) ? piezas(k, 1) + ' ' : ''}${esc(cat[k].nombre)} ${esc(cat[k].detalle)}">${MAS}</button>`;
+  const elegida = {}; // variedad marcada en cada plato con opciones
+
+  // Conserva el foco del teclado cuando se vuelve a dibujar un control
+  function conFoco(dibujar) {
+    const f = document.activeElement, d = f && f.dataset || {};
+    const k = d.agregar || d.mas || d.menos, tipo = d.menos ? 'menos' : 'mas', zona = f && f.closest && f.closest('[data-ctrl], [data-simple], #hoja');
+    const sel = zona && (zona.id ? '#hoja' : zona.dataset.simple ? `[data-simple="${zona.dataset.simple}"]` : `[data-ctrl="${zona.dataset.ctrl}"]`);
+    dibujar();
+    if (k && sel && !document.contains(f)) { const z = document.contains(zona) ? zona : $(sel); const b = z && ($(`[data-${tipo}="${k}"]`, z) || $(`[data-agregar="${k}"]`, z)); if (b) b.focus({ preventScroll: true }); }
+  }
 
   function pintarControles() {
-    document.querySelectorAll('[data-ctrl]').forEach(el => {
-      const p = platos[el.dataset.ctrl]; if (!p) return;
-      if (p.opciones) {
-        const en = pedido.items.filter(i => i.k.startsWith(p.k + '|')).reduce((a, i) => a + i.cant, 0);
-        if (!el.dataset.listo) {
-          el.innerHTML = `<select class="opcion" aria-label="Variedad de ${esc(p.nombre)}">${p.opciones.map(o => `<option>${esc(o)}</option>`).join('')}</select><button type="button" class="btn-agregar" data-agregar="${p.k}">Agregar</button><span class="en-pedido"></span>`;
-          el.dataset.listo = 1;
-        }
-        $('.en-pedido', el).textContent = en ? `${en} en tu pedido` : '';
-        return;
-      }
-      const it = buscar(p.k);
-      el.innerHTML = it ? paso(p.k, it.cant, p.nombre) : `<button type="button" class="btn-agregar" data-agregar="${p.k}">Agregar</button>`;
+    conFoco(() => {
+      $$('[data-simple]').forEach(el => { el.innerHTML = (el.closest('.promo') ? redondo : botonera)(el.dataset.simple); });
+      $$('[data-ctrl]').forEach(el => {
+        const p = platos[el.dataset.ctrl], v = elegida[p.k];
+        el.innerHTML = p.opciones && !v ? `<button type="button" class="mas" data-falta="${p.k}" aria-label="Agregar ${esc(p.nombre)}">${MAS}</button>` : redondo(v ? `${p.k}|${v}` : p.k);
+      });
     });
-    document.querySelectorAll('.combo[data-clave]').forEach(el => {
-      const it = buscar(el.dataset.clave);
-      $('.en-pedido', el).textContent = it ? `${it.cant} en tu pedido` : '';
+    $$('[data-chip]').forEach(b => {
+      const [k, v] = b.dataset.chip.split('|'), it = buscar(b.dataset.chip);
+      b.setAttribute('aria-pressed', elegida[k] === v);
+      $('span', b).textContent = it ? ` · ${it.cant}` : '';
+    });
+    $$('.grupo').forEach((el, n) => {
+      const c = grupos[n].platos.reduce((a, p) => a + (buscar(p.k)?.cant || 0), 0), b = $('.cuantos', el);
+      b.hidden = !c; b.innerHTML = `${c}<span class="sr"> en tu pedido</span>`;
     });
   }
 
@@ -256,165 +480,323 @@
     const n = unidades();
     $('#barra').classList.toggle('activa', n > 0);
     $('#barra-n').textContent = n;
-    $('#barra-t').textContent = precio(total());
+    $('#barra-t').textContent = precio(cuentas().total);
   }
 
+  function pintarRepetir() {
+    const u = pedido.ultimo, el = $('#repetir');
+    if (!u.length || pedido.items.length) { el.innerHTML = ''; return; }
+    el.innerHTML = `<section class="repetir" aria-label="Tu último pedido"><div class="envoltura"><div><b>Tu último pedido</b><span>${u.map(i => `${piezas(i.k, i.cant) || i.cant} ${esc(cat[i.k].nombre)}${cat[i.k].detalle ? ' ' + esc(cat[i.k].detalle) : ''}`).join(', ')}</span></div><button type="button" class="btn-agregar" id="repetir-btn">Repetir</button></div></section>`;
+  }
+
+  /* ───── Mensaje de WhatsApp ───── */
+  const nombreDe = (lista, id) => (lista.find(x => x.id === id) || {}).nombre || '';
+  const plata = s => { const n = +String(s).replace(/\D/g, ''); return n ? precio(n) : ''; };
   function mensaje() {
-    const L = [C.pedidos.saludo, ''];
+    const d = pedido.datos, q = cuentas(), L = [C.pedidos.saludo, ''];
     pedido.items.forEach(i => {
-      L.push(`${i.cant} x ${i.nombre}${i.detalle ? ' (' + i.detalle + ')' : ''}: ${precio(i.precio * i.cant)}`);
+      const x = cat[i.k];
+      L.push(`${piezas(i.k, i.cant) ? `${x.nombre}, ${piezas(i.k, i.cant)} piezas` : `${i.cant} x ${x.nombre}`}${x.detalle ? ' (' + x.detalle + ')' : ''}: ${precio(importe(i.k, i.cant))}${enPromo(i.k) ? ` (${P.nombre})` : ''}`);
       if (i.nota.trim()) L.push(`   Aclaración: ${i.nota.trim()}`);
     });
-    L.push('', `Total: ${precio(total())}`);
-    if (pedido.nombre.trim()) L.push(`A nombre de: ${pedido.nombre.trim()}`);
-    if (pedido.nota.trim()) L.push(`Aclaraciones: ${pedido.nota.trim()}`);
-    return L.join('\n');
+    if (q.aplica) L.push('', `Cupón ${q.cupon.codigo}: ${q.cupon.tipo === 'regalo' ? textoCupon(q.cupon) : '-' + precio(q.baja)}`);
+    L.push('', `Total: ${precio(q.total)}${d.entrega === 'envio' ? ' + envío a confirmar' : ''}`);
+    L.push(`A nombre de: ${d.nombre.trim()}`, '');
+    if (d.entrega === 'envio') {
+      L.push(`Envío a: ${[d.calle, d.piso, d.localidad].map(s => s.trim()).filter(Boolean).join(', ')}`);
+      if (d.referencia.trim()) L.push(`Para llegar: ${d.referencia.trim()}`);
+    } else L.push(nombreDe(C.entregas, d.entrega));
+    if (d.dia) L.push(`Para el ${fechaLarga(d.dia)}`);
+    L.push(`Pago: ${nombreDe(C.pagos, d.pago)}${d.pago === 'efectivo' && plata(d.pagaCon) ? `, paga con ${plata(d.pagaCon)}` : ''}`);
+    if (sena(q.total)) L.push(`Seña: ${precio(sena(q.total))}`);
+    if (d.nota.trim()) L.push(`Aclaraciones: ${d.nota.trim()}`);
+    return L.join('\n').replace(/ /g, ' ');
   }
   const enlaceWA = () => `https://wa.me/${C.pedidos.whatsapp}?text=${encodeURIComponent(mensaje())}`;
 
-  function pintarHoja() {
-    const cuerpo = $('#hoja-cuerpo');
-    if (!pedido.items.length) {
-      cuerpo.innerHTML = `<div class="vacio"><img src="assets/rollcito.png" alt="" width="500" height="526"><p>Todavía no agregaste nada.</p><button type="button" class="btn-texto" data-cerrar>Volver a la carta</button></div>`;
-      return;
-    }
-    cuerpo.innerHTML = `
-      <ul class="items">${pedido.items.map((i, n) => `
-        <li class="item">
-          <div class="fila"><h3>${esc(i.nombre)}${i.detalle ? ` <span class="det">· ${esc(i.detalle)}</span>` : ''}</h3><span class="precio">${precio(i.precio * i.cant)}</span></div>
-          <div class="ctrl">${paso(i.k, i.cant, i.nombre)}<button type="button" class="btn-texto" data-nota="${n}" aria-expanded="${!!(i.nota || i.abierta)}">${i.nota || i.abierta ? 'Aclaración' : 'Agregar aclaración'}</button></div>
-          ${i.nota || i.abierta ? `<label class="campo"><span class="sr">Aclaración para ${esc(i.nombre)}</span><textarea data-texto="${n}" placeholder="${esc(platos[i.k.split('|')[0]]?.pista || 'Por ejemplo: sin sésamo, sin palta.')}">${esc(i.nota)}</textarea></label>` : ''}
-        </li>`).join('')}</ul>
-      <label class="campo"><span>A nombre de</span><input id="f-nombre" autocomplete="name" value="${esc(pedido.nombre)}" placeholder="Tu nombre"></label>
-      <div class="error" id="f-error" hidden>Poné un nombre para el pedido.</div>
-      <label class="campo"><span>Aclaraciones del pedido</span><textarea id="f-nota" placeholder="Lo que nos quieras contar del pedido.">${esc(pedido.nota)}</textarea></label>
-      <div class="total"><span>Total</span><span>${precio(total())}</span></div>
-      <a class="btn-wa" id="enviar" href="${enlaceWA()}" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
-      <p class="ayuda">Se abre WhatsApp con el pedido escrito. Revisalo y envialo.</p>
-      <p class="ayuda"><button type="button" class="btn-texto" id="vaciar">Vaciar pedido</button></p>`;
-    document.querySelectorAll('.item .sr').forEach(s => { s.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)'; });
+  /* ───── Hoja: pedido → entrega y pago → enviado → gracias ───── */
+  let vista = 'pedido', errorCupon = '';
+  const abiertas = new Set();
+  const titulos = { pedido: 'Tu pedido', datos: 'Entrega y pago', enviado: 'Falta un toque', gracias: 'Pedido enviado' };
+
+  function ir(v) { vista = v; pintarHoja(); $('#hoja-cuerpo').scrollTop = 0; $('#hoja-t').focus({ preventScroll: true }); }
+
+  const resumen = q => `<dl class="cuentas">
+      ${q.promo || q.baja ? `<div><dt>Precio regular</dt><dd>${precio(q.regular)}</dd></div>` : ''}
+      ${q.promo ? `<div class="ahorro"><dt>${esc(P.nombre)}</dt><dd>−${precio(q.promo)}</dd></div>` : ''}
+      ${q.baja ? `<div class="ahorro"><dt>Cupón ${esc(q.cupon.codigo)}</dt><dd>−${precio(q.baja)}</dd></div>` : ''}
+      ${vista === 'datos' && pedido.datos.entrega === 'envio' ? '<div><dt>Envío</dt><dd>A confirmar</dd></div>' : ''}
+      <div class="total"><dt>Total</dt><dd>${precio(q.total)}</dd></div></dl>`;
+
+  function bloqueCupon(q) {
+    if (!cupones().length) return '';
+    if (q.cupon) return `<section class="bloque"><h3>Cupón</h3><div class="cupon-ok"><span><b>${esc(q.cupon.codigo)}</b><br>${q.aplica ? esc(textoCupon(q.cupon)) : `Te faltan ${precio(q.falta)} para usarlo`}</span><button type="button" class="btn-texto" id="sacar-cupon">Sacar</button></div>${!q.aplica && q.promo ? '<p class="ayuda">Los combos en promo no suman para el cupón.</p>' : ''}</section>`;
+    return `<section class="bloque"><h3><label for="f-cupon">¿Tenés un cupón?</label></h3><div class="cupon"><input id="f-cupon" autocomplete="off" autocapitalize="characters" spellcheck="false"${errorCupon ? ' aria-invalid="true" aria-describedby="e-cupon"' : ''}><button type="button" class="btn-agregar" id="usar-cupon">Aplicar</button></div>${errorCupon ? `<p class="error" id="e-cupon" role="alert">${esc(errorCupon)}</p>` : ''}</section>`;
   }
 
-  // eventos de toda la página
+  function vistaPedido(q) {
+    const hayEntradas = pedido.items.some(i => cat[i.k].seccion === 'entradas');
+    const sug = hayEntradas ? [] : (C.sugeridos || []).map(slug).filter(k => cat[k]);
+    return `
+      <ul class="items">${pedido.items.map((i, n) => {
+        const x = cat[i.k], abierta = i.nota || x.pista || abiertas.has(i.k);
+        return `<li class="item">
+          <div class="fila"><h3>${esc(x.nombre)}${x.detalle || x.porciones ? ` <span class="det">· ${esc(x.detalle || piezas(i.k, i.cant) + ' piezas')}</span>` : ''}</h3><span class="precio">${enPromo(i.k) ? `<span class="antes"><span class="sr">Precio regular </span>${precio(x.regular * i.cant)}</span>` : ''}${precio(importe(i.k, i.cant))}</span></div>
+          <div class="ctrl">${paso(i.k)}${abierta ? '' : `<button type="button" class="btn-texto" data-nota="${n}">Agregar aclaración</button>`}</div>
+          ${abierta ? `<label class="campo"><span class="sr">Aclaración para ${esc(x.nombre)}</span><textarea data-texto="${n}" placeholder="${esc(x.pista || 'Por ejemplo: sin sésamo, sin palta.')}">${esc(i.nota)}</textarea></label>` : ''}
+        </li>`; }).join('')}</ul>
+      ${sug.length ? `<section class="bloque"><h3>¿Sumás una entrada?</h3><ul class="sugeridos">${sug.map(k => `<li><div><b>${esc(cat[k].nombre)}</b>${precio(valor(k))}</div>${botonera(k)}</li>`).join('')}</ul></section>` : ''}
+      ${bloqueCupon(q)}
+      <p class="ayuda"><button type="button" class="btn-texto" id="vaciar">Vaciar pedido</button></p>`;
+  }
+
+  const radios = (nombre, lista, cls) => `<div class="opciones ${cls}">${lista.map(o => `<label><input type="radio" name="${nombre}" value="${o.id}"${pedido.datos[nombre] === o.id ? ' checked' : ''}>${esc(o.nombre)}</label>`).join('')}</div>`;
+  const campo = (id, rot, extra = '', opcional) => `<label class="campo"><span>${rot}${opcional ? ' <i>(opcional)</i>' : ''}</span><input data-dato="${id}" value="${esc(pedido.datos[id])}" ${extra}></label><p class="error" data-error="${id}" id="e-${id}" hidden></p>`;
+
+  function vistaDatos() {
+    return `
+      <fieldset class="bloque"><legend>¿Cómo lo recibís?</legend>${radios('entrega', C.entregas, 'par')}
+        <p class="error" data-error="entrega" hidden></p><p class="ayuda" id="ay-entrega"></p>
+        <div id="direccion">
+          ${campo('calle', 'Calle y número', 'autocomplete="address-line1" maxlength="90"')}
+          <div class="dos"><div>${campo('piso', 'Piso y depto', 'autocomplete="address-line2" maxlength="30"', true)}</div><div>${campo('localidad', 'Localidad', 'autocomplete="address-level2" maxlength="50"')}</div></div>
+          ${campo('referencia', 'Para encontrarte', 'maxlength="120" placeholder="Entre calles, timbre, portón"', true)}
+        </div>
+      </fieldset>
+      <section class="bloque"><h3>¿Para cuándo?</h3>
+        ${campo('dia', 'Día', `type="date" min="${hoyISO()}"`, true)}
+        <p class="ayuda">Te confirmamos el día y el horario por WhatsApp.</p></section>
+      <fieldset class="bloque"><legend>¿Cómo pagás?</legend>${radios('pago', C.pagos, '')}
+        <p class="error" data-error="pago" hidden></p><p class="ayuda" id="ay-pago"></p>
+        <div id="cambio">${campo('pagaCon', '¿Con cuánto pagás?', 'inputmode="numeric" maxlength="12" placeholder="Así llevamos el cambio"', true)}</div>
+      </fieldset>
+      <section class="bloque"><h3>Tus datos</h3>
+        ${campo('nombre', 'A nombre de', 'autocomplete="name" maxlength="60"')}
+        <label class="campo"><span>Aclaraciones del pedido <i>(opcional)</i></span><textarea data-dato="nota" maxlength="300">${esc(pedido.datos.nota)}</textarea></label>
+        <p class="ayuda">Tus datos quedan guardados en este celular para la próxima. <button type="button" class="btn-texto" id="borrar-datos">Borrar mis datos</button></p></section>`;
+  }
+
+  // Muestra solo lo que corresponde a lo elegido, sin volver a dibujar el formulario
+  function ajustarDatos() {
+    if (vista !== 'datos') return;
+    const d = pedido.datos, q = cuentas(), s = sena(q.total);
+    $('#direccion').hidden = d.entrega !== 'envio';
+    $('#cambio').hidden = d.pago !== 'efectivo';
+    $('#ay-entrega').textContent = (C.entregas.find(x => x.id === d.entrega) || {}).ayuda || '';
+    $('#ay-pago').textContent = s ? `Para reservar pedimos una seña del ${C.senaEfectivo} %: ${precio(s)} por transferencia. El resto, en efectivo.` : (C.pagos.find(x => x.id === d.pago) || {}).ayuda || '';
+    $('#hoja-pie .cuentas').outerHTML = resumen(q);
+    $('#enviar').href = enlaceWA();
+  }
+
+  function revisar() {
+    const d = pedido.datos, mal = {};
+    if (!d.entrega) mal.entrega = 'Elegí envío o retiro.';
+    if (d.entrega === 'envio') {
+      if (!/\S/.test(d.calle)) mal.calle = 'Escribí la calle y el número.';
+      else if (!/\d|s\/n/i.test(d.calle)) mal.calle = 'Falta el número. Si no tiene, poné s/n.';
+      if (!d.localidad.trim()) mal.localidad = 'Escribí tu localidad.';
+    }
+    if (d.dia && d.dia < hoyISO()) mal.dia = 'Ese día ya pasó. Elegí otro.';
+    if (!d.pago) mal.pago = 'Elegí cómo pagás.';
+    if (!d.nombre.trim()) mal.nombre = 'Poné un nombre para el pedido.';
+    $$('[data-error]').forEach(e => {
+      const id = e.dataset.error, inp = $(`[data-dato="${id}"]`); e.hidden = !mal[id]; e.textContent = mal[id] || '';
+      if (inp) { inp.toggleAttribute('aria-invalid', false); if (mal[id]) { inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', 'e-' + id); } }
+    });
+    const primero = Object.keys(mal)[0];
+    if (primero) { const el = $(`[data-dato="${primero}"], [name="${primero}"]`); el.focus({ preventScroll: true }); el.closest('.campo, .bloque').scrollIntoView({ block: 'center' }); }
+    return !primero;
+  }
+
+  function pintarHoja() {
+    if (!pedido.items.length && vista !== 'gracias') vista = 'pedido';
+    const cuerpo = $('#hoja-cuerpo'), pie = $('#hoja-pie'), q = cuentas();
+    $('#hoja-t').textContent = titulos[vista];
+    $('#volver').hidden = !['datos', 'enviado'].includes(vista);
+    pie.hidden = false;
+    if (vista === 'gracias') {
+      const c = (C.cupones || []).find(x => x.activo && x.promesa && !vencido(x));
+      cuerpo.innerHTML = `<div class="vacio"><img src="${rollcito()}" alt=""><h3>¡Gracias${pedido.datos.nombre.trim() ? ', ' + esc(pedido.datos.nombre.trim().split(/\s+/)[0]) : ''}!</h3><p>Te respondemos por WhatsApp para confirmar. Cuando vuelvas a la carta, podés repetir este pedido con un toque.</p>${c ? `<p class="vuelve">${esc(c.promesa).replace(/\$ /g, '$\u00a0')}</p>` : ''}</div>`;
+      pie.innerHTML = '<button type="button" class="btn-wa btn-sec" data-cerrar>Volver a la carta</button>';
+      return;
+    }
+    if (!pedido.items.length) {
+      cuerpo.innerHTML = `<div class="vacio"><img src="${rollcito()}" alt=""><p>Todavía no agregaste nada.</p></div>`;
+      pie.innerHTML = '<button type="button" class="btn-wa btn-sec" data-cerrar>Volver a la carta</button>';
+      return;
+    }
+    if (vista === 'enviado') {
+      cuerpo.innerHTML = '<div class="vacio"><h3>Tocá enviar en WhatsApp</h3><p>Tu pedido ya está escrito en el chat. Nos llega cuando lo enviás.</p></div>';
+      pie.innerHTML = `<button type="button" class="btn-wa" id="listo">Ya lo envié</button><a class="btn-wa btn-sec" href="${esc(enlaceWA())}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>`;
+      return;
+    }
+    if (vista === 'datos') {
+      cuerpo.innerHTML = vistaDatos();
+      pie.innerHTML = `${resumen(q)}<a class="btn-wa" id="enviar" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>`;
+      ajustarDatos();
+      return;
+    }
+    conFoco(() => { cuerpo.innerHTML = vistaPedido(q); });
+    pie.innerHTML = `${resumen(q)}<button type="button" class="btn-wa" id="seguir">Seguir con la entrega</button>`;
+  }
+
+  function usarCupon() {
+    const v = $('#f-cupon').value.trim(); if (!v) { $('#f-cupon').focus(); return; }
+    const c = cuponDe(v);
+    if (c) { pedido.cupon = c.codigo; errorCupon = ''; } else errorCupon = 'Ese cupón no existe o ya venció.';
+    cambio();
+    if (!c) { $('#f-cupon').value = v; $('#f-cupon').focus(); }
+  }
+
+  /* ───── Eventos ───── */
   document.addEventListener('click', e => {
     const t = e.target.closest('button, a'); if (!t) return;
-    if (t.dataset.agregar) {
-      const p = platos[t.dataset.agregar];
-      if (p.opciones) { const o = $('select.opcion', t.parentElement).value; agregar({ k: `${p.k}|${o}`, nombre: `${p.nombre}${p.cantidad ? ' ' + p.cantidad : ''}`, detalle: o, precio: p.precio }); }
-      else agregar({ k: p.k, nombre: `${p.nombre}${p.cantidad ? ' ' + p.cantidad : ''}`, detalle: '', precio: p.precio });
-    } else if (t.dataset.mas) sumar(t.dataset.mas, 1);
-    else if (t.dataset.menos) sumar(t.dataset.menos, -1);
-    else if (t.dataset.nota !== undefined) {
-      const i = pedido.items[+t.dataset.nota]; i.abierta = true; pintarHoja();
-      const ta = document.querySelector(`[data-texto="${t.dataset.nota}"]`); ta && ta.focus();
-    } else if (t.id === 'abrir') abrir();
-    else if (t.id === 'cerrar' || t.dataset.cerrar !== undefined) cerrar();
-    else if (t.id === 'vaciar') { if (confirm('¿Vaciar el pedido?')) { pedido.items = []; cambio(); } }
+    const d = t.dataset;
+    if (d.agregar) agregar(d.agregar);
+    else if (d.chip) { const [k, v] = d.chip.split('|'); elegida[k] = v; t.parentElement.classList.remove('falta'); pintarControles(); }
+    else if (d.falta) { const g = $(`[data-chips="${d.falta}"]`); g.classList.add('falta'); $('button', g).focus({ preventScroll: true }); avisar('Primero elegí una opción'); }
+    else if (d.mas) sumar(d.mas, 1);
+    else if (d.menos) sumar(d.menos, -1);
+    else if (d.nota !== undefined) { abiertas.add(pedido.items[+d.nota].k); pintarHoja(); $(`[data-texto="${d.nota}"]`).focus(); }
+    else if (d.cerrar !== undefined || t.id === 'cerrar') $('#hoja').close();
+    else if (d.ver) { e.preventDefault(); verCombo(d.ver); }
+    else if (t.id === 'abrir') abrir();
+    else if (t.id === 'volver') ir(vista === 'enviado' ? 'datos' : 'pedido');
+    else if (t.id === 'seguir') ir('datos');
+    else if (t.id === 'usar-cupon') usarCupon();
+    else if (t.id === 'sacar-cupon') { pedido.cupon = ''; cambio(); }
+    else if (t.id === 'repetir-btn') { pedido.items = pedido.ultimo.map(i => ({ ...i })); cambio(); abrir(); }
+    else if (t.id === 'vaciar') { const antes = pedido.items; pedido.items = []; cambio(); avisar('Vaciaste el pedido', () => { pedido.items = antes; cambio(); }); }
+    else if (t.id === 'borrar-datos') { pedido.datos = { ...datosVacios }; pedido.ultimo = []; guardar(); pintarHoja(); avisar('Borramos tus datos de este celular'); }
     else if (t.id === 'enviar') {
-      if (!pedido.nombre.trim()) { e.preventDefault(); $('#f-error').hidden = false; $('#f-nombre').focus(); return; }
-      t.href = enlaceWA();
+      if (!revisar()) { e.preventDefault(); return; }
+      t.href = enlaceWA(); setTimeout(() => ir('enviado'), 500);
+    } else if (t.id === 'listo') {
+      pedido.ultimo = pedido.items.map(i => ({ ...i })); pedido.items = []; pedido.cupon = '';
+      Object.assign(pedido.datos, { dia: '', pagaCon: '', nota: '' });
+      vista = 'gracias'; cambio(); $('#hoja-t').focus();
     }
   });
   document.addEventListener('input', e => {
-    const t = e.target;
-    if (t.dataset && t.dataset.texto !== undefined) pedido.items[+t.dataset.texto].nota = t.value;
-    else if (t.id === 'f-nombre') { pedido.nombre = t.value; if (t.value.trim()) $('#f-error').hidden = true; }
-    else if (t.id === 'f-nota') pedido.nota = t.value;
+    const t = e.target, d = t.dataset;
+    if (d.texto !== undefined) pedido.items[+d.texto].nota = t.value;
+    else if (d.dato) { pedido.datos[d.dato] = t.value; limpiar(d.dato, t); }
+    else if (t.name === 'entrega' || t.name === 'pago') { pedido.datos[t.name] = t.value; limpiar(t.name); }
     else return;
-    guardar(); const a = $('#enviar'); if (a) a.href = enlaceWA();
+    guardar(); ajustarDatos();
   });
-  function abrir() { pintarHoja(); document.documentElement.style.overflow = 'hidden'; $('#hoja').showModal(); }
-  function cerrar() { $('#hoja').close(); }
-  $('#hoja').addEventListener('close', () => { document.documentElement.style.overflow = ''; pedido.items.forEach(i => delete i.abierta); });
-  $('#hoja').addEventListener('click', e => { if (e.target === $('#hoja')) cerrar(); });
+  const limpiar = (id, inp) => { const er = $(`[data-error="${id}"]`); if (er) er.hidden = true; if (inp) inp.removeAttribute('aria-invalid'); };
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'f-cupon') { e.preventDefault(); usarCupon(); } });
+  function abrir() { vista = 'pedido'; errorCupon = ''; pintarHoja(); document.documentElement.style.overflow = 'hidden'; if (!$('#hoja').open) $('#hoja').showModal(); $('#hoja-cuerpo').scrollTop = 0; $('#hoja-t').focus({ preventScroll: true }); }
+  $('#hoja').addEventListener('close', () => { document.documentElement.style.overflow = ''; document.body.append($('#aviso')); abiertas.clear(); });
+  $('#hoja').addEventListener('click', e => { if (e.target === $('#hoja')) $('#hoja').close(); });
 
+  /* ───── Carta ───── */
+  const rollcito = () => promoViva() && P.navidad ? 'assets/rollcito-navidad.png' : 'assets/rollcito.png';
   const foto = (f, alt, cls, extra = '') => `<img class="${cls}" src="assets/fotos/${esc(f)}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
+  const precioPlato = p => p.porciones ? p.porciones.map(([n, pr]) => `<span class="precio"><span>x ${n}</span> ${precio(pr)}</span>`).join('') : `<span class="precio">${precio(p.precio)}</span>`;
   const plato = p => `
     <li class="plato${p.foto ? ' con-foto' : ''}">
-      ${p.foto ? foto(p.foto, `${p.nombre} (foto ilustrativa)`, 'miniatura', ' width="92" height="92"') : ''}
       <div class="texto">
-      <div class="fila"><h3>${esc(p.nombre)}${p.cantidad ? ` <span class="cant">${esc(p.cantidad)}</span>` : ''}</h3><span class="precio">${precio(p.precio)}</span></div>
-      ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
-      ${p.veggie || p.etiqueta ? `<div class="etiquetas">${p.veggie ? '<span class="etq veg">Veggie</span>' : ''}${p.etiqueta ? `<span class="etq comp">${esc(p.etiqueta)}</span>` : ''}</div>` : ''}
-      <div class="ctrl" data-ctrl="${p.k}"></div>
-      ${nota(p.revisar)}
+        <h3>${esc(p.nombre)}${p.cantidad ? ` <span class="cant">${esc(p.cantidad)}</span>` : ''}</h3>
+        ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
+        ${p.opciones ? `<div class="chips" role="group" aria-label="Opciones de ${esc(p.nombre)}" data-chips="${p.k}">${p.opciones.map(o => `<button type="button" data-chip="${p.k}|${slug(o)}" aria-pressed="false">${esc(o.replace(/^(con|de) (.)/i, (m, a, l) => l.toUpperCase()))}<span></span></button>`).join('')}</div>` : ''}
+        <div class="pie-plato">${precioPlato(p)}${p.veggie ? '<span class="etq veg">Veggie</span>' : ''}${p.etiqueta ? `<span class="etq comp">${esc(p.etiqueta)}</span>` : ''}</div>
+        ${nota(p.revisar)}
       </div>
+      <div class="lado">${p.foto ? foto(p.foto, `${p.nombre} (foto ilustrativa)`, 'miniatura', ' width="104" height="104"') : ''}<div class="ctrl" data-ctrl="${p.k}"></div></div>
     </li>`;
 
+  const grupo = g => `
+    <details class="grupo"><summary><div><h3>${esc(g.titulo)}</h3><span>${g.platos.length} variedades, ${precio(g.precio)} las 5 piezas</span></div><b class="cuantos" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+      <ul class="lista">${g.platos.map(p => `<li class="plato"><div class="texto"><h4>${esc(p.nombre)}</h4><p>${esc(p.desc)}</p>${nota(p.revisar)}</div><div class="lado"><div class="ctrl" data-ctrl="${p.k}"></div></div></li>`).join('')}</ul>
+    </details>`;
+
   const combo = (c, i) => `
-    <article class="combo" data-combo="${i}">
+    <article class="combo${c.foto ? ' con-foto' : ''}" data-combo="${i}" id="combo-${slug(c.familia)}">
       ${c.foto ? `<div class="combo-foto">${foto(c.foto, `Combo ${c.familia} (foto ilustrativa)`, '', ' width="1200" height="750"')}<span>Foto ilustrativa</span></div>` : ''}
+      <div class="combo-info">
       <div class="combo-cab"><div><h3>${esc(c.familia)}</h3><p class="bajada">${esc(c.bajada)}</p></div>${c.veggie ? '<span class="etq veg">Veggie</span>' : ''}</div>
-      <div class="tamanos" role="group" aria-label="Tamaño del combo ${esc(c.familia)}">
-        ${c.tamanos.map((t, k) => `<button type="button" data-k="${k}" aria-pressed="${k === 0}">${t.piezas} piezas</button>`).join('')}
+      <div class="tamanos"${c.tamanos.length < 2 ? ' hidden' : ''} role="group" aria-label="Tamaño del combo ${esc(c.familia)}">
+        ${c.tamanos.map((t, k) => { const cl = claveCombo(c.familia, t.piezas); return `<button type="button" data-k="${k}" aria-pressed="${k === 0}" aria-label="${t.piezas} piezas${enPromo(cl) ? `, ${pct(cl)} % de descuento` : ''}">${t.piezas}<span class="pz"> piezas</span>${enPromo(cl) ? `<span class="off">−${pct(cl)} %</span>` : ''}</button>`; }).join('')}
       </div>
-      <div class="cuerpo" aria-live="polite"></div>
+      <div class="cuerpo"></div>
       <button type="button" class="ver" aria-expanded="false">Ver qué trae cada roll</button>
-      <button type="button" class="btn-combo"></button>
-      <span class="en-pedido"></span>
+      <div class="combo-pie"><div class="monto" aria-live="polite"></div><div class="ctrl"></div></div>
+      </div>
     </article>`;
 
   const cuerpoCombo = t => {
     const notas = [t.revisar, ...t.trae.map(([, id]) => C.rolls[id].revisar)].filter(Boolean);
-    return `
-    <div class="monto"><span class="grande">${precio(t.precio)}</span><span class="pieza">${t.piezas} piezas<br>${precio(t.precio / t.piezas)} cada una</span></div>
-    <ul class="trae">${t.trae.map(([n, id]) => { const r = C.rolls[id]; return `<li><b>${n}</b> ${esc(r.nombre)}${r.desc ? `<div class="d">${esc(r.desc)}</div>` : ''}</li>`; }).join('')}</ul>
-    ${[...new Set(notas)].map(nota).join('')}`;
+    return `<ul class="trae">${t.trae.map(([n, id]) => { const r = C.rolls[id]; return `<li><b>${n}</b>&nbsp;${esc(r.nombre)}${r.desc ? `<div class="d">${esc(r.desc)}</div>` : ''}</li>`; }).join('')}</ul>${[...new Set(notas)].map(nota).join('')}`;
   };
+  const montoCombo = (t, k) => `${enPromo(k) ? `<span class="antes"><span class="sr">Precio regular </span>${precio(t.precio)}</span> ` : ''}<span class="grande">${precio(valor(k))}</span><span class="pieza">${t.piezas} piezas, ${precio(valor(k) / t.piezas)} cada una</span>`;
 
-  // cada plato recibe una clave para el pedido
-  C.secciones.forEach(s => (s.platos || []).forEach((p, i) => { p.k = `${s.id}-${i}`; }));
-  const platos = Object.fromEntries(C.secciones.flatMap(s => (s.platos || []).map(p => [p.k, p])));
+  const pinta = (el, n) => {
+    const c = combos[+el.dataset.combo], t = c.tamanos[n], k = claveCombo(c.familia, t.piezas);
+    $('.cuerpo', el).innerHTML = cuerpoCombo(t);
+    $('.monto', el).innerHTML = montoCombo(t, k);
+    $('.combo-pie .ctrl', el).dataset.simple = k;
+    $$('.tamanos button', el).forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === n));
+    pintarControles();
+  };
+  function verCombo(k) {
+    const el = $$('.combo').find(x => combos[+x.dataset.combo].tamanos.some(t => claveCombo(combos[+x.dataset.combo].familia, t.piezas) === k));
+    const c = combos[+el.dataset.combo]; pinta(el, c.tamanos.findIndex(t => claveCombo(c.familia, t.piezas) === k));
+    el.scrollIntoView({ block: 'start' }); $('.tamanos [aria-pressed="true"]', el).focus({ preventScroll: true });
+  }
+
+  function pintarPromo() {
+    if (!promoViva()) return;
+    const filas = [...new Set(P.combos.map(x => x.familia))].map(f => ({ c: combos.find(c => c.familia === f), ks: P.combos.filter(x => x.familia === f).map(x => claveCombo(f, x.piezas)).filter(enPromo) })).filter(x => x.c && x.ks.length);
+    if (!filas.length) return;
+    $('#promo-lugar').innerHTML = `<section class="promo seccion-nav" id="promo" aria-labelledby="t-promo"><div class="envoltura">
+      <div class="promo-cab"><div><p>${esc(P.nombre)}</p><h2 id="t-promo">${esc(P.titulo).replace(/ %/g, '\u00a0%')}</h2></div>${P.navidad ? $('#t-estrella').innerHTML : ''}</div>
+      <ul>${filas.map(({ c, ks }) => `<li>${c.foto ? foto(c.foto, '', '', ' width="1200" height="750"') : `<span class="sin-foto">${$('#t-estrella').innerHTML}</span>`}<div><h3>${esc(c.familia)}</h3>${ks.map(k => `<div class="tam"><div><a class="ir" href="#combo-${slug(c.familia)}" data-ver="${k}" aria-label="Ver qué trae ${esc(c.familia)} de ${esc(cat[k].detalle)}">${esc(cat[k].detalle)}</a> <span class="off">−${pct(k)}\u00a0%</span><div class="pr">${dosPrecios(k)}</div></div><div class="ctrl" data-simple="${k}"></div></div>`).join('')}</div></li>`).join('')}</ul>
+      <p class="legal">Pedidos hasta el ${diaMes(P.hasta)}/${P.hasta.slice(0, 4)}. Precios en pesos, sin envío.${cupones().length ? ' No se suma a los cupones.' : ''}</p></div></section>`;
+  }
 
   $('#carta').innerHTML = C.secciones.map(s => `
-    <section class="seccion" id="${s.id}" aria-labelledby="t-${s.id}">
+    <section class="seccion seccion-nav" id="${s.id}" aria-labelledby="t-${s.id}">
       <h2 id="t-${s.id}">${esc(s.titulo)}</h2>
       <p class="bajada">${esc(s.bajada)}</p>
-      ${s.platos ? `<ul class="lista">${s.platos.map(plato).join('')}</ul>` : ''}
+      ${s.platos ? `<ul class="lista${s.compacta ? ' compacta' : ''}">${s.platos.map(plato).join('')}</ul>` : ''}
+      ${s.grupos ? `<div class="grupos">${s.grupos.map(grupo).join('')}</div>` : ''}
       ${s.combos ? `<div class="combos">${s.combos.map(combo).join('')}</div>` : ''}
     </section>`).join('');
+  pintarPromo();
 
-  // combos: tamaño y detalle
-  const combos = C.secciones.flatMap(s => s.combos || []);
-  document.querySelectorAll('.combo').forEach(el => {
-    const c = combos[+el.dataset.combo];
-    const pinta = k => {
-      const t = c.tamanos[k];
-      $('.cuerpo', el).innerHTML = cuerpoCombo(t);
-      el.querySelectorAll('.tamanos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k == k));
-      el.dataset.clave = `combo-${c.familia}-${t.piezas}`;
-      el.dataset.k = k;
-      $('.btn-combo', el).textContent = `Agregar ${c.familia} de ${t.piezas} · ${precio(t.precio)}`;
-      pintarControles();
-    };
-    $('.btn-combo', el).addEventListener('click', () => {
-      const t = c.tamanos[+el.dataset.k];
-      agregar({ k: el.dataset.clave, nombre: `Combo ${c.familia}`, detalle: `${t.piezas} piezas`, precio: t.precio });
-    });
-    el.querySelectorAll('.tamanos button').forEach(b => b.addEventListener('click', () => pinta(+b.dataset.k)));
+  $$('.combo').forEach(el => {
+    $$('.tamanos button', el).forEach(b => b.addEventListener('click', () => pinta(el, +b.dataset.k)));
     $('.ver', el).addEventListener('click', e => {
       const abierto = el.classList.toggle('detalle');
       e.currentTarget.setAttribute('aria-expanded', abierto);
       e.currentTarget.textContent = abierto ? 'Ocultar detalle' : 'Ver qué trae cada roll';
     });
-    pinta(0);
+    pinta(el, 0);
   });
 
   // navegación con la sección activa
-  $('#nav').innerHTML = C.secciones.map(s => `<li><a href="#${s.id}">${esc(s.titulo)}</a></li>`).join('');
-  const enlaces = [...document.querySelectorAll('#nav a')];
+  const destinos = [...($('#promo') ? [{ id: 'promo', titulo: 'Promo' }] : []), ...C.secciones];
+  $('#nav').innerHTML = destinos.map(s => `<li><a href="#${s.id}">${esc(s.corto || s.titulo)}</a></li>`).join('');
+  const enlaces = $$('#nav a');
   const marcar = id => enlaces.forEach(a => {
     const on = a.hash === '#' + id; a.setAttribute('aria-current', on);
     // mueve solo la barra de secciones, en horizontal; nunca la página
     if (on) { const ul = a.closest('ul'), ra = a.getBoundingClientRect(), ru = ul.getBoundingClientRect(); ul.scrollLeft += (ra.left + ra.width / 2) - (ru.left + ru.width / 2); }
   });
   const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && marcar(e.target.id)), { rootMargin: '-80px 0px -65% 0px' });
-  document.querySelectorAll('section.seccion').forEach(s => obs.observe(s));
-  marcar(C.secciones[0].id);
+  $$('.seccion-nav').forEach(s => obs.observe(s));
+  marcar(destinos[0].id);
 
-  pintarBarra(); pintarControles();
+  // cupón que llega por link: ?cupon=CODIGO
+  if (params.get('cupon')) { const c = cuponDe(params.get('cupon')); if (c) { pedido.cupon = c.codigo; avisar(`Cupón ${c.codigo}: ${textoCupon(c)}`); } else avisar('Ese cupón no existe o ya venció'); }
+  if (pedido.cupon && !cuponDe(pedido.cupon)) pedido.cupon = '';
+  guardar(); pintarBarra(); pintarControles(); pintarRepetir();
+  if (sacados) avisar('La carta cambió: revisá tu pedido');
 
   // pie
+  $('#rollcito').src = rollcito();
   const ig = $('#ig'); ig.href = C.instagram.url; ig.textContent = C.instagram.usuario;
 })();
 </script>
