@@ -59,7 +59,7 @@ window.CARTA = {
     {
       id: 'entradas', titulo: 'Entradas', bajada: 'Para arrancar la mesa.',
       platos: [
-        { nombre: 'Entrada para compartir', foto: 'entrada-compartir', precio: 15000, etiqueta: 'Para compartir',
+        { nombre: 'Degustación de entradas', foto: 'entrada-compartir', precio: 15000, etiqueta: 'Para compartir',
           desc: '2 croquetas de salmón, 2 croquetas de choclo, 2 langostinos rebozados y 2 harumakis, con salsa teriyaki.' },
         { nombre: 'Langostinos rebozados', foto: 'langostinos', cantidad: '150 g', precio: 9999,
           desc: 'Rebozados en panko japonés, con salsa nikkei.' },
