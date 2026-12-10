@@ -7,7 +7,9 @@ window.CARTA = {
   moneda: '$',
 
   // Pedidos por WhatsApp. Número indicado por Debra el 03/12/2026. Solo dígitos, con 549 adelante.
-  pedidos: { whatsapp: '5491168317706', saludo: 'Hola PuntoRoll, quiero hacer este pedido:' },
+  pedidos: { whatsapp: '5491151793990', // WhatsApp Business desde el 10/12/2026
+    saludo: 'Hola PuntoRoll, quiero hacer este pedido:',
+    consulta: '¡Hola PuntoRoll! Tengo una consulta.' }, // consulta: mensaje del globo de WhatsApp
   // Fotos: archivos en assets/fotos/ (sin extensión .jpg). Son de banco: la carta las marca como ilustrativas. Créditos en FOTOS.md.
   instagram: { usuario: '@punto.rollsushi', url: 'https://www.instagram.com/punto.rollsushi/' },
 
