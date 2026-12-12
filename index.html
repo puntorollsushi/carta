@@ -176,6 +176,14 @@
   .promo .paso { background: #34342f; }
   .promo .paso button { width: 34px; }
   .promo .legal { margin: 12px 0 0; color: #A9A79E; font-size: 13px; }
+  .fiestas { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--lima); color: var(--negro); font: 600 15px/1.35 var(--sans); }
+  .fiestas svg { flex: none; }
+  .bloque > legend i { font-style: normal; font-weight: 400; font-size: 14px; color: var(--tinta-suave); }
+  .opciones.fechas { grid-template-columns: 1fr 1fr; }
+  .opciones.fechas label { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px 12px 44px; }
+  .opciones.fechas input { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); }
+  .opciones.fechas small { font-weight: 400; font-size: 14px; color: var(--tinta-suave); }
+  .opciones.fechas .otro { grid-column: 1 / -1; min-height: 48px; }
 
   /* Repetir el último pedido */
   .repetir { background: var(--tarjeta); border-bottom: 1px solid var(--filete); }
@@ -341,6 +349,13 @@
   const hoyISO = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(ahora());
   const fechaLarga = iso => new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
   const diaMes = iso => iso.split('-').reverse().slice(0, 2).join('/');
+  const diaCorto = iso => new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
+
+  /* ───── Pedidos para las fiestas: hasta la fecha de cierre ───── */
+  const F = C.fiestas;
+  const fiestasAbiertas = () => !!(F && F.activa && !vencido(F));
+  const fiestaDe = iso => F && F.activa ? (F.dias || []).find(x => x.dia === iso) : undefined;
+  const fiestasVisibles = () => fiestasAbiertas() ? F.dias.filter(x => x.dia >= hoyISO()) : [];
 
   /* ───── Catálogo: el precio sale siempre de carta.js, nunca del celular ───── */
   const cat = {};
@@ -513,7 +528,7 @@
       L.push(`Envío a: ${[d.calle, d.piso, d.localidad].map(s => s.trim()).filter(Boolean).join(', ')}`);
       if (d.referencia.trim()) L.push(`Para llegar: ${d.referencia.trim()}`);
     } else L.push(nombreDe(C.entregas, d.entrega));
-    if (d.dia) L.push(`Para el ${fechaLarga(d.dia)}`);
+    if (d.dia) L.push(`Para el ${fechaLarga(d.dia)}${fiestaDe(d.dia) ? ` (${fiestaDe(d.dia).nombre})` : ''}`);
     L.push(`Pago: ${nombreDe(C.pagos, d.pago)}${d.pago === 'efectivo' && plata(d.pagaCon) ? `, paga con ${plata(d.pagaCon)}` : ''}`);
     if (sena(q.total)) L.push(`Seña: ${precio(sena(q.total))}`);
     if (d.nota.trim()) L.push(`Aclaraciones: ${d.nota.trim()}`);
@@ -560,6 +575,22 @@
   const radios = (nombre, lista, cls) => `<div class="opciones ${cls}">${lista.map(o => `<label><input type="radio" name="${nombre}" value="${o.id}"${pedido.datos[nombre] === o.id ? ' checked' : ''}>${esc(o.nombre)}</label>`).join('')}</div>`;
   const campo = (id, rot, extra = '', opcional) => `<label class="campo"><span>${rot}${opcional ? ' <i>(opcional)</i>' : ''}</span><input data-dato="${id}" value="${esc(pedido.datos[id])}" ${extra}></label><p class="error" data-error="${id}" id="e-${id}" hidden></p>`;
 
+  // «¿Para cuándo?»: con las fiestas abiertas, un botón por fecha y «Otro día», que abre el calendario
+  let otroDia = false;
+  function bloqueCuando() {
+    const fs = fiestasVisibles(), d = pedido.datos.dia;
+    if (!fs.length) return `<section class="bloque"><h3>¿Para cuándo?</h3>
+        ${campo('dia', 'Día', `type="date" min="${hoyISO()}"`, true)}
+        <p class="ayuda">Te confirmamos el día y el horario por WhatsApp.</p></section>`;
+    const otro = otroDia || (d && !fiestaDe(d));
+    return `<fieldset class="bloque"><legend>¿Para cuándo? <i class="opc">(opcional)</i></legend>
+        <div class="opciones fechas">${fs.map(f => `<label><input type="radio" name="cuando" value="${f.dia}"${d === f.dia ? ' checked' : ''}>${esc(f.nombre)}<small>${diaCorto(f.dia)}</small></label>`).join('')}
+          <label class="otro"><input type="radio" name="cuando" value="otro"${otro ? ' checked' : ''}>Otro día</label></div>
+        <div id="otro-dia"${otro ? '' : ' hidden'}>${campo('dia', 'Día', `type="date" min="${hoyISO()}""`, true)}</div>
+        <p class="error" data-error="cuando" hidden></p>
+        <p class="ayuda">${esc(F.aviso)} Te confirmamos el horario por WhatsApp.</p></fieldset>`;
+  }
+
   function vistaDatos() {
     return `
       <fieldset class="bloque"><legend>¿Cómo lo recibís?</legend>${radios('entrega', C.entregas, 'par')}
@@ -570,9 +601,7 @@
           ${campo('referencia', 'Para encontrarte', 'maxlength="120" placeholder="Entre calles, timbre, portón"', true)}
         </div>
       </fieldset>
-      <section class="bloque"><h3>¿Para cuándo?</h3>
-        ${campo('dia', 'Día', `type="date" min="${hoyISO()}"`, true)}
-        <p class="ayuda">Te confirmamos el día y el horario por WhatsApp.</p></section>
+      ${bloqueCuando()}
       <fieldset class="bloque"><legend>¿Cómo pagás?</legend>${radios('pago', C.pagos, '')}
         <p class="error" data-error="pago" hidden></p><p class="ayuda" id="ay-pago"></p>
         <div id="cambio">${campo('pagaCon', '¿Con cuánto pagás?', 'inputmode="numeric" maxlength="12" placeholder="Así llevamos el cambio"', true)}</div>
@@ -604,6 +633,7 @@
       if (!d.localidad.trim()) mal.localidad = 'Escribí tu localidad.';
     }
     if (d.dia && d.dia < hoyISO()) mal.dia = 'Ese día ya pasó. Elegí otro.';
+    else if (d.dia && fiestaDe(d.dia) && !fiestasAbiertas()) mal.dia = `Los pedidos para ${fiestaDe(d.dia).nombre} se tomaron hasta el ${diaMes(F.hasta)}. Elegí otro día.`;
     if (!d.pago) mal.pago = 'Elegí cómo pagás.';
     if (!d.nombre.trim()) mal.nombre = 'Poné un nombre para el pedido.';
     $$('[data-error]').forEach(e => {
@@ -689,6 +719,11 @@
     if (d.texto !== undefined) pedido.items[+d.texto].nota = t.value;
     else if (d.dato) { pedido.datos[d.dato] = t.value; limpiar(d.dato, t); }
     else if (t.name === 'entrega' || t.name === 'pago') { pedido.datos[t.name] = t.value; limpiar(t.name); }
+    else if (t.name === 'cuando') {
+      otroDia = t.value === 'otro'; limpiar('dia');
+      const caja = $('#otro-dia'), inp = $('[data-dato="dia"]');
+      if (otroDia) { pedido.datos.dia = inp.value; caja.hidden = false; inp.focus(); } else { pedido.datos.dia = t.value; inp.value = ''; caja.hidden = true; }
+    }
     else return;
     guardar(); ajustarDatos();
   });
@@ -759,8 +794,9 @@
     if (!filas.length) return;
     $('#promo-lugar').innerHTML = `<section class="promo seccion-nav" id="promo" aria-labelledby="t-promo"><div class="envoltura">
       <div class="promo-cab"><div><p>${esc(P.nombre)}</p><h2 id="t-promo">${esc(P.titulo).replace(/ %/g, '\u00a0%')}</h2></div>${P.navidad ? $('#t-estrella').innerHTML : ''}</div>
+      ${fiestasAbiertas() ? `<p class="fiestas">${esc(F.aviso)}</p>` : ''}
       <ul>${filas.map(({ c, ks }) => `<li>${c.foto ? foto(c.foto, '', '', ' width="1200" height="750"') : `<span class="sin-foto">${$('#t-estrella').innerHTML}</span>`}<div><h3>${esc(c.familia)}</h3>${ks.map(k => `<div class="tam"><div><a class="ir" href="#combo-${slug(c.familia)}" data-ver="${k}" aria-label="Ver qué trae ${esc(c.familia)} de ${esc(cat[k].detalle)}">${esc(cat[k].detalle)}</a> <span class="off">−${pct(k)}\u00a0%</span><div class="pr">${dosPrecios(k)}</div></div><div class="ctrl" data-simple="${k}"></div></div>`).join('')}</div></li>`).join('')}</ul>
-      <p class="legal">Pedidos hasta el ${diaMes(P.hasta)}/${P.hasta.slice(0, 4)}. Precios en pesos, sin envío.${cupones().length ? ' No se suma a los cupones.' : ''}</p></div></section>`;
+      <p class="legal">Promo hasta el ${diaMes(P.hasta)}/${P.hasta.slice(0, 4)}. Precios en pesos, sin envío.${cupones().length ? ' No se suma a los cupones.' : ''}</p></div></section>`;
   }
 
   $('#carta').innerHTML = C.secciones.map(s => `
