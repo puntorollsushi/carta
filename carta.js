@@ -1,5 +1,8 @@
 // Carta de PuntoRoll Sushi · datos.
 // Para cambiar un precio, un nombre o una descripción, editá solo este archivo.
+// Sin stock: agregá `sinStock: true` (hasta nuevo aviso) o `sinStock: '2026-12-31'` (hasta ese día inclusive, vuelve solo).
+//   Va en un plato, en un roll de `rolls` (solo para los sueltos), en un tamaño de combo o en toda la familia del combo.
+//   Para una sola variedad: opcionesSinStock: { 'Con res': true }.
 // Fuente: "Carta Punto Roll D.pdf", recibida el 06/12/2026.
 // `revisar` va siempre en la misma línea del plato. Deja una nota que solo se ve en modo revisión (index.html?revision). Borrala cuando esté confirmado.
 
@@ -17,7 +20,7 @@ window.CARTA = {
   // Se muestra sola entre `desde` y `hasta` (inclusive, hora argentina) y después vuelven los precios regulares.
   // `precio` es el precio final. El regular y el porcentaje salen de la sección Combos. Para apagarla antes: activa: false.
   promo: {
-    activa: true, nombre: 'Promo de Navidad', titulo: 'Hasta 15 % en combos', navidad: true,
+    activa: true, nombre: 'Promo de Navidad', titulo: 'Hasta 15% en combos', navidad: true,
     desde: '2026-12-06', hasta: '2026-12-31',
     combos: [
       { familia: 'Especiales', piezas: 32, precio: 44550 },
@@ -99,7 +102,7 @@ window.CARTA = {
     // Especiales
     'lango-vip':         { nombre: 'Lango vip',            desc: 'Langostino, queso philadelphia y palta, cubierto de salmón flameado y caramelizado.' },
     'salmon-reina':      { nombre: 'Salmón reina',         desc: 'Salmón crocante y queso philadelphia, cubierto de mango, batata crocante y salsa de maracuyá.' },
-    'salmon-reina-15':   { nombre: 'Salmón reina',         desc: 'Salmón crocante y queso philadelphia, cubierto de mango y batata crocante.' },
+    'salmon-reina-15':   { nombre: 'Salmón reina',         desc: 'Salmón crocante y queso philadelphia, cubierto de mango y batata crocante.', revisar: 'En el combo x 15 la carta no menciona la salsa de maracuyá; en el x 32, el x 46 y el roll suelto, sí.' },
     'lango-limon':       { nombre: 'Lango limón',          desc: 'Langostino crocante y queso philadelphia, cubierto de verdeo y ralladura de limón.' },
     'lango-caviar':      { nombre: 'Lango caviar',         desc: 'Langostino hervido, queso philadelphia y palta, con caviar arriba.' },
     'smoked-avocado':    { nombre: 'Smoked avocado',       desc: 'Salmón ahumado, queso philadelphia y verdeo, cubierto de palta y salsa nikkei.' },
@@ -121,7 +124,7 @@ window.CARTA = {
         { nombre: 'Rabas', foto: 'rabas', cantidad: '200 g', precio: 20500, desc: 'Tubo de calamar rebozado en panko japonés, con rodajas de limón.' },
         { nombre: 'Bastoncitos de pollo rebozados', foto: 'bastoncitos', cantidad: '150 g', precio: 10000, desc: 'Pollo rebozado estilo japonés, con salsa nikkei.' },
         { nombre: 'Harumakis', foto: 'harumakis', cantidad: 'x 2', precio: 4400, opciones: ['De carne', 'Vegetarianos'], desc: 'Empanaditas estilo japonés de carne o vegetarianas, con salsa teriyaki.' },
-        { nombre: 'Croquetas de salmón', foto: 'croquetas-salmon', cantidad: 'x 2', precio: 3000, desc: 'De salmón especiado, con salsa teriyaki.' },
+        { nombre: 'Croquetas de salmón', foto: 'croquetas-salmon', cantidad: 'x 2', precio: 3000, desc: 'De salmón especiado, con salsa teriyaki.', revisar: 'En la carta dice "2 croquetas de salmón de cada una especiado". Lo interpretamos así.' },
         { nombre: 'Croquetas de choclo', foto: 'croquetas', cantidad: 'x 2', precio: 3000, desc: 'Rebozadas en panko japonés, con salsa teriyaki.' },
       ],
     },

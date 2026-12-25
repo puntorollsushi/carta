@@ -134,6 +134,9 @@
   /* Pedido: agregar desde la carta */
   .ctrl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 44px; }
   .mas { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 3px solid var(--arroz); border-radius: 50%; background: var(--wasabi); color: var(--negro); cursor: pointer; }
+  .sin-stock { display: inline-block; padding: 7px 11px; border: 1px solid currentColor; border-radius: 99px; background: var(--arroz); color: var(--tinta-suave); font: 600 13px/1.2 var(--sans); white-space: nowrap; }
+  .plato.con-foto .ctrl:has(.sin-stock) { right: 0; left: 0; display: flex; justify-content: center; }
+  .chips button:disabled { opacity: .5; text-decoration: line-through; cursor: not-allowed; }
   .mas:hover { background: var(--lima); }
   .mas svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
   .plato .paso { width: 104px; justify-content: space-between; }
@@ -357,24 +360,27 @@
   const fiestaDe = iso => F && F.activa ? (F.dias || []).find(x => x.dia === iso) : undefined;
   const fiestasVisibles = () => fiestasAbiertas() ? F.dias.filter(x => x.dia >= hoyISO()) : [];
 
+  // Sin stock: `sinStock: true` hasta nuevo aviso, o `sinStock: '2026-12-31'` hasta ese día inclusive; después vuelve solo.
+  const agotado = v => v === true || (typeof v === 'string' && hoyISO() <= v);
+
   /* ───── Catálogo: el precio sale siempre de carta.js, nunca del celular ───── */
   const cat = {};
   const combos = C.secciones.flatMap(s => s.combos || []);
   const claveCombo = (f, n) => `combo-${slug(f)}-${n}`;
   // los rolls sueltos toman nombre y descripción de C.rolls
   C.secciones.forEach(s => (s.grupos || []).forEach(g => {
-    g.platos = g.rolls.map(id => ({ nombre: C.rolls[id].nombre, enPedido: `Roll ${C.rolls[id].nombre}`, cantidad: 'x 5', precio: g.precio, desc: C.rolls[id].desc, veggie: C.rolls[id].veggie, revisar: C.rolls[id].revisar }));
+    g.platos = g.rolls.map(id => ({ nombre: C.rolls[id].nombre, enPedido: `Roll ${C.rolls[id].nombre}`, cantidad: 'x 5', precio: g.precio, desc: C.rolls[id].desc, veggie: C.rolls[id].veggie, sinStock: C.rolls[id].sinStock, revisar: C.rolls[id].revisar }));
   }));
   const platosDe = s => [...(s.platos || []), ...(s.grupos || []).flatMap(g => g.platos)];
   C.secciones.forEach(s => platosDe(s).forEach(p => {
     p.k = slug(p.enPedido || p.nombre);
     if (p.porciones) p.precio = p.porciones[0][1];
-    const base = { nombre: `${p.enPedido || p.nombre}${p.cantidad ? ' ' + p.cantidad : ''}`, regular: p.precio, pista: p.pista, seccion: s.id, porciones: p.porciones };
-    if (p.opciones) p.opciones.forEach(o => { cat[`${p.k}|${slug(o)}`] = { ...base, detalle: o }; });
+    const base = { nombre: `${p.enPedido || p.nombre}${p.cantidad ? ' ' + p.cantidad : ''}`, regular: p.precio, pista: p.pista, seccion: s.id, porciones: p.porciones, agotado: agotado(p.sinStock) };
+    if (p.opciones) p.opciones.forEach(o => { cat[`${p.k}|${slug(o)}`] = { ...base, detalle: o, agotado: base.agotado || agotado((p.opcionesSinStock || {})[o]) }; });
     else cat[p.k] = { ...base, detalle: '', plato: p };
   }));
   combos.forEach(c => c.tamanos.forEach(t => {
-    cat[claveCombo(c.familia, t.piezas)] = { nombre: `Combo ${c.familia}`, detalle: `${t.piezas} piezas`, regular: t.precio, seccion: 'combos' };
+    cat[claveCombo(c.familia, t.piezas)] = { nombre: `Combo ${c.familia}`, detalle: `${t.piezas} piezas`, regular: t.precio, seccion: 'combos', agotado: agotado(t.sinStock) || agotado(c.sinStock) };
   }));
   const grupos = C.secciones.flatMap(s => s.grupos || []);
   const platos = Object.fromEntries(C.secciones.flatMap(s => platosDe(s).map(p => [p.k, p])));
@@ -403,7 +409,7 @@
     const g = JSON.parse(localStorage.getItem(CLAVE));
     if (g && Array.isArray(g.items)) pedido = { ...pedido, ...g, datos: { ...datosVacios, ...g.datos } };
   } catch (e) {}
-  const validos = l => (Array.isArray(l) ? l : []).filter(i => cat[i.k] && i.cant > 0).map(i => ({ k: i.k, cant: i.cant, nota: i.nota || '' }));
+  const validos = l => (Array.isArray(l) ? l : []).filter(i => cat[i.k] && !cat[i.k].agotado && i.cant > 0).map(i => ({ k: i.k, cant: i.cant, nota: i.nota || '' }));
   const sacados = pedido.items.length - validos(pedido.items).length;
   pedido.items = validos(pedido.items);
   pedido.ultimo = validos(pedido.ultimo);
@@ -464,10 +470,11 @@
   function cambio() { guardar(); pintarBarra(); pintarControles(); pintarRepetir(); if ($('#hoja').open) pintarHoja(); }
 
   const paso = k => `<span class="paso"><button type="button" data-menos="${k}" aria-label="Quitar ${piezas(k, 1) || 'uno'} de ${esc(cat[k].nombre)}">−</button><output>${piezas(k, buscar(k).cant) || buscar(k).cant}</output><button type="button" data-mas="${k}" aria-label="Sumar ${piezas(k, 1) || 'uno'} de ${esc(cat[k].nombre)}">+</button></span>`;
-  const botonera = k => buscar(k) ? paso(k) : `<button type="button" class="btn-agregar" data-agregar="${k}" aria-label="Agregar ${esc(cat[k].nombre)} ${esc(cat[k].detalle)}">Agregar</button>`;
+  const SIN = '<span class="sin-stock">Sin stock</span>';
+  const botonera = k => cat[k].agotado ? SIN : buscar(k) ? paso(k) : `<button type="button" class="btn-agregar" data-agregar="${k}" aria-label="Agregar ${esc(cat[k].nombre)} ${esc(cat[k].detalle)}">Agregar</button>`;
 
   const MAS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-  const redondo = k => buscar(k) ? paso(k) : `<button type="button" class="mas" data-agregar="${k}" aria-label="Agregar ${piezas(k, 1) ? piezas(k, 1) + ' ' : ''}${esc(cat[k].nombre)} ${esc(cat[k].detalle)}">${MAS}</button>`;
+  const redondo = k => cat[k].agotado ? SIN : buscar(k) ? paso(k) : `<button type="button" class="mas" data-agregar="${k}" aria-label="Agregar ${piezas(k, 1) ? piezas(k, 1) + ' ' : ''}${esc(cat[k].nombre)} ${esc(cat[k].detalle)}">${MAS}</button>`;
   const elegida = {}; // variedad marcada en cada plato con opciones
 
   // Conserva el foco del teclado cuando se vuelve a dibujar un control
@@ -484,7 +491,7 @@
       $$('[data-simple]').forEach(el => { el.innerHTML = (el.closest('.promo') ? redondo : botonera)(el.dataset.simple); });
       $$('[data-ctrl]').forEach(el => {
         const p = platos[el.dataset.ctrl], v = elegida[p.k];
-        el.innerHTML = p.opciones && !v ? `<button type="button" class="mas" data-falta="${p.k}" aria-label="Agregar ${esc(p.nombre)}">${MAS}</button>` : redondo(v ? `${p.k}|${v}` : p.k);
+        el.innerHTML = p.opciones && p.opciones.every(o => cat[`${p.k}|${slug(o)}`].agotado) ? SIN : p.opciones && !v ? `<button type="button" class="mas" data-falta="${p.k}" aria-label="Agregar ${esc(p.nombre)}">${MAS}</button>` : redondo(v ? `${p.k}|${v}` : p.k);
       });
     });
     $$('[data-chip]').forEach(b => {
@@ -558,7 +565,7 @@
 
   function vistaPedido(q) {
     const hayEntradas = pedido.items.some(i => cat[i.k].seccion === 'entradas');
-    const sug = hayEntradas ? [] : (C.sugeridos || []).map(slug).filter(k => cat[k]);
+    const sug = hayEntradas ? [] : (C.sugeridos || []).map(slug).filter(k => cat[k] && !cat[k].agotado);
     return `
       <ul class="items">${pedido.items.map((i, n) => {
         const x = cat[i.k], abierta = i.nota || x.pista || abiertas.has(i.k);
@@ -742,7 +749,7 @@
       <div class="texto">
         <h3>${esc(p.nombre)}${p.cantidad ? ` <span class="cant">${esc(p.cantidad)}</span>` : ''}</h3>
         ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
-        ${p.opciones ? `<div class="chips" role="group" aria-label="Opciones de ${esc(p.nombre)}" data-chips="${p.k}">${p.opciones.map(o => `<button type="button" data-chip="${p.k}|${slug(o)}" aria-pressed="false">${esc(o.replace(/^(con|de) (.)/i, (m, a, l) => l.toUpperCase()))}<span></span></button>`).join('')}</div>` : ''}
+        ${p.opciones ? `<div class="chips" role="group" aria-label="Opciones de ${esc(p.nombre)}" data-chips="${p.k}">${p.opciones.map(o => `<button type="button" data-chip="${p.k}|${slug(o)}" aria-pressed="false"${cat[`${p.k}|${slug(o)}`].agotado ? ' disabled' : ''}>${esc(o.replace(/^(con|de) (.)/i, (m, a, l) => l.toUpperCase()))}<span></span></button>`).join('')}</div>` : ''}
         <div class="pie-plato">${precioPlato(p)}${p.veggie ? '<span class="etq veg">Veggie</span>' : ''}${p.etiqueta ? `<span class="etq comp">${esc(p.etiqueta)}</span>` : ''}</div>
         ${nota(p.revisar)}
       </div>
@@ -760,7 +767,7 @@
       <div class="combo-info">
       <div class="combo-cab"><div><h3>${esc(c.familia)}</h3><p class="bajada">${esc(c.bajada)}</p></div>${c.veggie ? '<span class="etq veg">Veggie</span>' : ''}</div>
       <div class="tamanos"${c.tamanos.length < 2 ? ' hidden' : ''} role="group" aria-label="Tamaño del combo ${esc(c.familia)}">
-        ${c.tamanos.map((t, k) => { const cl = claveCombo(c.familia, t.piezas); return `<button type="button" data-k="${k}" aria-pressed="${k === 0}" aria-label="${t.piezas} piezas${enPromo(cl) ? `, ${pct(cl)} % de descuento` : ''}">${t.piezas}<span class="pz"> piezas</span>${enPromo(cl) ? `<span class="off">−${pct(cl)} %</span>` : ''}</button>`; }).join('')}
+        ${c.tamanos.map((t, k) => { const cl = claveCombo(c.familia, t.piezas); return `<button type="button" data-k="${k}" aria-pressed="${k === 0}" aria-label="${t.piezas} piezas${enPromo(cl) ? `, ${pct(cl)}% de descuento` : ''}">${t.piezas}<span class="pz"> piezas</span>${enPromo(cl) ? `<span class="off">−${pct(cl)}%</span>` : ''}</button>`; }).join('')}
       </div>
       <div class="cuerpo"></div>
       <button type="button" class="ver" aria-expanded="false">Ver qué trae cada roll</button>
@@ -795,7 +802,7 @@
     $('#promo-lugar').innerHTML = `<section class="promo seccion-nav" id="promo" aria-labelledby="t-promo"><div class="envoltura">
       <div class="promo-cab"><div><p>${esc(P.nombre)}</p><h2 id="t-promo">${esc(P.titulo).replace(/ %/g, '\u00a0%')}</h2></div>${P.navidad ? $('#t-estrella').innerHTML : ''}</div>
       ${fiestasAbiertas() ? `<p class="fiestas">${esc(F.aviso)}</p>` : ''}
-      <ul>${filas.map(({ c, ks }) => `<li>${c.foto ? foto(c.foto, '', '', ' width="1200" height="750"') : `<span class="sin-foto">${$('#t-estrella').innerHTML}</span>`}<div><h3>${esc(c.familia)}</h3>${ks.map(k => `<div class="tam"><div><a class="ir" href="#combo-${slug(c.familia)}" data-ver="${k}" aria-label="Ver qué trae ${esc(c.familia)} de ${esc(cat[k].detalle)}">${esc(cat[k].detalle)}</a> <span class="off">−${pct(k)}\u00a0%</span><div class="pr">${dosPrecios(k)}</div></div><div class="ctrl" data-simple="${k}"></div></div>`).join('')}</div></li>`).join('')}</ul>
+      <ul>${filas.map(({ c, ks }) => `<li>${c.foto ? foto(c.foto, '', '', ' width="1200" height="750"') : `<span class="sin-foto">${$('#t-estrella').innerHTML}</span>`}<div><h3>${esc(c.familia)}</h3>${ks.map(k => `<div class="tam"><div><a class="ir" href="#combo-${slug(c.familia)}" data-ver="${k}" aria-label="Ver qué trae ${esc(c.familia)} de ${esc(cat[k].detalle)}">${esc(cat[k].detalle)}</a> <span class="off">−${pct(k)}%</span><div class="pr">${dosPrecios(k)}</div></div><div class="ctrl" data-simple="${k}"></div></div>`).join('')}</div></li>`).join('')}</ul>
       <p class="legal">Promo hasta el ${diaMes(P.hasta)}/${P.hasta.slice(0, 4)}. Precios en pesos, sin envío.${cupones().length ? ' No se suma a los cupones.' : ''}</p></div></section>`;
   }
 
