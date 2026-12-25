@@ -91,8 +91,8 @@ window.CARTA = {
     'geisha-tropical':   { nombre: 'Geisha tropical',      desc: 'Mango y palta, con batata y salsa de maracuyá.' },
     'croqueta-salmon':   { nombre: 'Croqueta de salmón cocido', desc: '' },
     // Veggie
-    'reina-veggie':      { nombre: 'Reina veggie',         veggie: true, desc: 'Queso philadelphia y palta, con mango, batata crocante y salsa de maracuyá arriba.' },
-    'rabbit-veggie':     { nombre: 'Rabbit veggie',        veggie: true, desc: 'Queso philadelphia y zanahoria, con palta y sésamo arriba y salsa teriyaki.' },
+    'reina-veggie':      { nombre: 'Reina veggie',         veggie: true, desc: 'Queso philadelphia y palta. Arriba lleva mango, batata crocante y salsa de maracuyá.' },
+    'rabbit-veggie':     { nombre: 'Rabbit veggie',        veggie: true, desc: 'Queso philadelphia y zanahoria. Arriba lleva palta, sésamo y salsa teriyaki.' },
     'avocado-crunch':    { nombre: 'Avocado crunch veggie', veggie: true, desc: 'Queso philadelphia y palta, rebozado en panko.' },
     'fiesta-veggie':     { nombre: 'Fiesta veggie',        veggie: true, desc: 'Queso philadelphia, pepino, zanahoria y palta, cubierto de sésamo mixto.' },
     'tropical-veggie':   { nombre: 'Tropical veggie',      veggie: true, desc: 'Mango, pepino y palta, cubierto de verdeo.' },
