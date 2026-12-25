@@ -102,7 +102,7 @@ window.CARTA = {
     // Especiales
     'lango-vip':         { nombre: 'Lango vip',            desc: 'Langostino, queso philadelphia y palta, cubierto de salmón flameado y caramelizado.' },
     'salmon-reina':      { nombre: 'Salmón reina',         desc: 'Salmón crocante y queso philadelphia, cubierto de mango, batata crocante y salsa de maracuyá.' },
-    'salmon-reina-15':   { nombre: 'Salmón reina',         desc: 'Salmón crocante y queso philadelphia, cubierto de mango y batata crocante.', revisar: 'En el combo x 15 la carta no menciona la salsa de maracuyá; en el x 32, el x 46 y el roll suelto, sí.' },
+    'salmon-reina-15':   { nombre: 'Salmón reina',         desc: 'Salmón crocante y queso philadelphia, cubierto de mango y batata crocante.' },
     'lango-limon':       { nombre: 'Lango limón',          desc: 'Langostino crocante y queso philadelphia, cubierto de verdeo y ralladura de limón.' },
     'lango-caviar':      { nombre: 'Lango caviar',         desc: 'Langostino hervido, queso philadelphia y palta, con caviar arriba.' },
     'smoked-avocado':    { nombre: 'Smoked avocado',       desc: 'Salmón ahumado, queso philadelphia y verdeo, cubierto de palta y salsa nikkei.' },
@@ -124,7 +124,7 @@ window.CARTA = {
         { nombre: 'Rabas', foto: 'rabas', cantidad: '200 g', precio: 20500, desc: 'Tubo de calamar rebozado en panko japonés, con rodajas de limón.' },
         { nombre: 'Bastoncitos de pollo rebozados', foto: 'bastoncitos', cantidad: '150 g', precio: 10000, desc: 'Pollo rebozado estilo japonés, con salsa nikkei.' },
         { nombre: 'Harumakis', foto: 'harumakis', cantidad: 'x 2', precio: 4400, opciones: ['De carne', 'Vegetarianos'], desc: 'Empanaditas estilo japonés de carne o vegetarianas, con salsa teriyaki.' },
-        { nombre: 'Croquetas de salmón', foto: 'croquetas-salmon', cantidad: 'x 2', precio: 3000, desc: 'De salmón especiado, con salsa teriyaki.', revisar: 'En la carta dice "2 croquetas de salmón de cada una especiado". Lo interpretamos así.' },
+        { nombre: 'Croquetas de salmón', foto: 'croquetas-salmon', cantidad: 'x 2', precio: 3000, desc: 'De salmón especiado, con salsa teriyaki.' },
         { nombre: 'Croquetas de choclo', foto: 'croquetas', cantidad: 'x 2', precio: 3000, desc: 'Rebozadas en panko japonés, con salsa teriyaki.' },
       ],
     },
