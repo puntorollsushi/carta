@@ -36,10 +36,10 @@ window.CARTA = {
 
   // ───── Pedidos para las fiestas ─────
   // Hasta `hasta` (inclusive, hora argentina) la carta muestra el aviso y, en «¿Para cuándo?», un botón por fecha.
-  // Después del cierre los botones desaparecen y la carta no deja pedir para esas fechas. Dato de Debra, 12/12/2026.
+  // Después del cierre los botones desaparecen y la carta no deja pedir para esas fechas. Cierre de Año Nuevo actualizado el 27/12/2026.
   fiestas: {
-    activa: true, hasta: '2026-12-22',
-    aviso: 'Pedidos para Navidad y Año Nuevo: hasta el martes 22/12.',
+    activa: true, hasta: '2026-12-29',
+    aviso: 'Pedidos para Año Nuevo: hasta el martes 29/12.',
     dias: [
       { dia: '2026-12-24', nombre: 'Navidad' },
       { dia: '2026-12-31', nombre: 'Año Nuevo' },
